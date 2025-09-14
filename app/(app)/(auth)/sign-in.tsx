@@ -1,5 +1,10 @@
 import { emailAtom } from "@/store/login";
-import { useSignIn, useSignUp, useSSO } from "@clerk/clerk-expo";
+import {
+  isClerkAPIResponseError,
+  useSignIn,
+  useSignUp,
+  useSSO,
+} from "@clerk/clerk-expo";
 import Feather from "@expo/vector-icons/Feather";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Checkbox } from "expo-checkbox";
@@ -8,6 +13,7 @@ import { useSetAtom } from "jotai";
 import React, { useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Image,
   Linking,
   Text,
@@ -20,23 +26,80 @@ export default function SignInScreen() {
   const [loading, setLoading] = useState<"google" | "apple" | "email" | false>(
     false
   );
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("lestfab525@gmail.com");
   const [isTermsChecked, setTermsChecked] = useState(true);
 
   const setEmailAtom = useSetAtom(emailAtom);
 
   const { startSSOFlow } = useSSO();
   const { signUp } = useSignUp();
-  const { signIn, setActive } = useSignIn();
+  const { signIn } = useSignIn();
   const router = useRouter();
 
   const handleSignInWithSSO = async (
     strategy: "oauth_google" | "oauth_apple"
-  ) => {};
+  ) => {
+    if (strategy === "oauth_google" || strategy === "oauth_apple") {
+      setLoading(strategy.replace("oauth_", "") as "google" | "apple");
+    } else {
+      setLoading(false);
+    }
 
-  const handleEmailOTP = async () => {};
+    try {
+      const { createdSessionId, setActive } = await startSSOFlow({ strategy });
 
-  const signInWithEmail = async () => {};
+      if (createdSessionId) {
+        setActive!({ session: createdSessionId });
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEmailOTP = async () => {
+    try {
+      setLoading("email");
+      setEmailAtom(email);
+      await signUp?.create({ emailAddress: email });
+      await signUp!.prepareEmailAddressVerification({ strategy: "email_code" });
+      router.push("/verify");
+    } catch (err) {
+      console.error("Email OTP error:", err);
+      if (isClerkAPIResponseError(err)) {
+        if (err.status === 422) {
+          signInWithEmail();
+        } else {
+          Alert.alert("Error", err.errors[0].message || "Something went wrong");
+        }
+      } else {
+        Alert.alert("Error", "Something went wrong");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const signInWithEmail = async () => {
+    try {
+      setLoading("email");
+      await signIn?.create({
+        strategy: "email_code",
+        identifier: email,
+      });
+      router.push("/verify?isLogin=true");
+    } catch (err) {
+      console.error(err);
+      if (isClerkAPIResponseError(err)) {
+        Alert.alert("Error", err.errors[0].message);
+      } else {
+        Alert.alert("Error", "Something went wrong");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleLinkPress = (linkType: "terms" | "privacy") => {
     Linking.openURL(
@@ -102,8 +165,8 @@ export default function SignInScreen() {
           </Text>
         </View>
         <TouchableOpacity
-          onPress={signInWithEmail}
-          className={`w-full py-4 rounded-lg transition-colors duration-300 mt-6 mb-14 ${!isTermsChecked || loading === "email" || !email ? "bg-gray-800" : "bg-red-500"}`}
+          onPress={handleEmailOTP}
+          className={`w-full py-4 rounded-lg transition-colors duration-300 mt-6 mb-12 ${!isTermsChecked || loading === "email" || !email ? "bg-gray-800" : "bg-red-500"}`}
         >
           {loading === "email" ? (
             <ActivityIndicator color={"white"} />
