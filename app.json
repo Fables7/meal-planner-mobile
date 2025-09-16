@@ -42,7 +42,15 @@
           }
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "project": "meal-planner",
+          "organization": "fabien-07"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
