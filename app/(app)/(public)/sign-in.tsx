@@ -58,39 +58,34 @@ export default function SignInScreen() {
     }
   };
 
-  const handleEmailOTP = async () => {
+  const handleEmailSignIn = async () => {
+    if (!isTermsChecked) {
+      return;
+    }
     try {
-      setLoading("email");
       setEmailAtom(email);
       await signUp?.create({ emailAddress: email });
       await signUp!.prepareEmailAddressVerification({ strategy: "email_code" });
       router.push("/verify");
     } catch (err) {
-      console.error("Email OTP error:", err);
       if (isClerkAPIResponseError(err)) {
         if (err.status === 422) {
           signInWithEmail();
         } else {
           Alert.alert("Error", err.errors[0].message || "Something went wrong");
         }
-      } else {
-        Alert.alert("Error", "Something went wrong");
       }
-    } finally {
-      setLoading(false);
     }
   };
 
   const signInWithEmail = async () => {
     try {
-      setLoading("email");
       await signIn?.create({
         strategy: "email_code",
         identifier: email,
       });
       router.push("/verify?isLogin=true");
     } catch (err) {
-      console.error(err);
       if (isClerkAPIResponseError(err)) {
         Alert.alert("Error", err.errors[0].message);
       } else {
@@ -165,7 +160,7 @@ export default function SignInScreen() {
           </Text>
         </View>
         <TouchableOpacity
-          onPress={handleEmailOTP}
+          onPress={handleEmailSignIn}
           className={`w-full py-4 rounded-lg transition-colors duration-300 mt-6 mb-12 ${!isTermsChecked || loading === "email" || !email ? "bg-gray-800" : "bg-red-500"}`}
         >
           {loading === "email" ? (

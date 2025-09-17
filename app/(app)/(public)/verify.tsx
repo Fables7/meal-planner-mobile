@@ -55,13 +55,15 @@ const Verify = () => {
       const result = await signUp!.attemptEmailAddressVerification({
         code: code.join(""),
       });
-      console.log("result", JSON.stringify(result, null, 2));
-      await setActive!({ session: result.createdSessionId });
-      router.replace("/");
+
+      if (result.createdSessionId) {
+        await setActive!({ session: result.createdSessionId });
+      }
     } catch (err) {
-      console.log("error", JSON.stringify(err, null, 2));
       if (isClerkAPIResponseError(err)) {
         Alert.alert("Error", err.errors[0].message);
+      } else {
+        Alert.alert("Error", "Something went wrong during verification");
       }
     }
   };
@@ -72,13 +74,15 @@ const Verify = () => {
         strategy: "email_code",
         code: code.join(""),
       });
-      console.log("result", JSON.stringify(result, null, 2));
-      await setActive!({ session: result.createdSessionId });
-      router.replace("/");
+
+      if (result.createdSessionId) {
+        await setActive!({ session: result.createdSessionId });
+      }
     } catch (err) {
-      console.log("error", JSON.stringify(err, null, 2));
       if (isClerkAPIResponseError(err)) {
         Alert.alert("Error", err.errors[0].message);
+      } else {
+        Alert.alert("Error", "Something went wrong during sign in");
       }
     }
   };
@@ -90,9 +94,20 @@ const Verify = () => {
     }
 
     try {
-      await signUp!.prepareVerification({ strategy: "email_code" });
+      if (isLogin) {
+        // For sign-in flow, we need to create a new sign-in attempt
+        await signIn!.create({
+          strategy: "email_code",
+          identifier: email,
+        });
+      } else {
+        // For sign-up flow, prepare verification
+        await signUp!.prepareVerification({ strategy: "email_code" });
+      }
     } catch (err) {
-      console.log("error", JSON.stringify(err, null, 2));
+      if (isClerkAPIResponseError(err)) {
+        Alert.alert("Error", err.errors[0].message);
+      }
     }
   };
 
