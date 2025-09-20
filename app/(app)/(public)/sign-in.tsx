@@ -15,7 +15,9 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  KeyboardAvoidingView,
   Linking,
+  Platform,
   Text,
   TextInput,
   TouchableOpacity,
@@ -103,7 +105,10 @@ export default function SignInScreen() {
   };
 
   return (
-    <View className="flex-1 bg-black pt-safe ">
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      className="flex-1 bg-black pt-safe"
+    >
       <View className="flex-1 p-6">
         <View className="flex-row justify-end">
           <Link href="/faq" asChild>
@@ -208,6 +213,6 @@ export default function SignInScreen() {
           )}
         </TouchableOpacity>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }

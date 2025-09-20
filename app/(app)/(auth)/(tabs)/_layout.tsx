@@ -1,11 +1,91 @@
+import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 
 const Layout = () => {
   return (
-    <Tabs>
-      <Tabs.Screen name="home" />
-      <Tabs.Screen name="profile" />
-    </Tabs>
+    <>
+      <StatusBar style="dark" backgroundColor="#FFFFFF" />
+      <Tabs
+        screenOptions={{
+          tabBarActiveTintColor: "#FF6B6B", // primary-500 (coral/orange)
+          tabBarInactiveTintColor: "#AAAAAA", // accent-gray
+          tabBarStyle: {
+            backgroundColor: "#FFFFFF", // background-white
+            borderTopWidth: 0,
+            paddingBottom: 20, // Increased for iPhone safe area
+            paddingTop: 8,
+            height: 80, // Increased height to accommodate padding
+            paddingHorizontal: 16, // Add horizontal padding
+            shadowColor: "#000",
+            shadowOffset: {
+              width: 0,
+              height: -2,
+            },
+            shadowOpacity: 0.1,
+            shadowRadius: 4,
+            elevation: 8,
+            // Fix black corners by using overflow hidden
+            overflow: "hidden",
+          },
+          tabBarItemStyle: {
+            paddingVertical: 4, // Add vertical padding to each tab item
+          },
+          headerShown: false, // Hide headers for all tabs
+        }}
+      >
+        <Tabs.Screen
+          name="home"
+          options={{
+            title: "Home",
+            headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="home-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="planner"
+          options={{
+            title: "Planner",
+            headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="calendar-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="meals"
+          options={{
+            title: "Meals",
+            headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="restaurant-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="ingredients"
+          options={{
+            title: "Ingredients",
+            headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="leaf-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: "Profile",
+            headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="person-outline" size={size} color={color} />
+            ),
+          }}
+        />
+      </Tabs>
+    </>
   );
 };
 

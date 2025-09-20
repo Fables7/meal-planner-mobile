@@ -1,5 +1,6 @@
 import { useAuth } from "@clerk/clerk-expo";
 import { Redirect, Slot, useSegments } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import React from "react";
 
 export default function AppLayout() {
@@ -17,5 +18,10 @@ export default function AppLayout() {
     return <Redirect href="/home" />;
   }
 
-  return <Slot />;
+  return (
+    <>
+      <StatusBar style="dark" backgroundColor="#FFFFFF" />
+      <Slot />
+    </>
+  );
 }

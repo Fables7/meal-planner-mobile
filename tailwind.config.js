@@ -6,8 +6,46 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-          primary: '#F3B01C',
-          dark: '#131417',
+        // Design System Color Palette
+        primary: {
+          DEFAULT: '#FF6B6B', // Coral/Orange - Primary brand color
+          foreground: '#FFFFFF', // White text on primary background
+          50: '#FFF5F5',
+          100: '#FFE5E5',
+          200: '#FFCCCC',
+          300: '#FF9999',
+          400: '#FF6666',
+          500: '#FF6B6B',
+          600: '#E55A5A',
+          700: '#CC4949',
+          800: '#B23838',
+          900: '#992727',
+        },
+        secondary: {
+          red: '#FF4B4B',
+          'red-foreground': '#FFFFFF',
+          yellow: '#FFC800',
+          'yellow-foreground': '#000000',
+          blue: '#1CB0F6',
+          'blue-foreground': '#FFFFFF',
+        },
+        background: {
+          white: '#FFFFFF',
+          light: '#F7F9FB',
+        },
+        accent: {
+          gray: '#AAAAAA',
+          'gray-foreground': '#FFFFFF',
+          light: '#F2F2F2',
+          'light-foreground': '#000000',
+        },
+        // Additional design system colors
+        muted: {
+          DEFAULT: '#F2F2F2',
+          foreground: '#666666',
+        },
+        // Legacy colors for compatibility
+        dark: '#131417',
       },
       fontFamily: {
         Poppins_400Regular: "Poppins_400Regular",

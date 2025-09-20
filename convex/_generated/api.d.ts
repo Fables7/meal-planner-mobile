@@ -13,8 +13,11 @@ import type {
   FilterApi,
   FunctionReference,
 } from "convex/server";
+import type * as auth from "../auth.js";
 import type * as http from "../http.js";
+import type * as ingredients from "../ingredients.js";
 import type * as tasks from "../tasks.js";
+import type * as userSettings from "../userSettings.js";
 import type * as users from "../users.js";
 
 /**
@@ -26,8 +29,11 @@ import type * as users from "../users.js";
  * ```
  */
 declare const fullApi: ApiFromModules<{
+  auth: typeof auth;
   http: typeof http;
+  ingredients: typeof ingredients;
   tasks: typeof tasks;
+  userSettings: typeof userSettings;
   users: typeof users;
 }>;
 export declare const api: FilterApi<
