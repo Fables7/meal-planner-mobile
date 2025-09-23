@@ -1,18 +1,30 @@
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
 const Layout = () => {
+  const { theme } = useTheme();
+
+  // Define colors based on theme
+  const colors = {
+    background: theme === "dark" ? "#0d1b2a" : "#FAFAFA",
+    primary: "#FF6B6B",
+    accentGray: theme === "dark" ? "#9CA3AF" : "#AAAAAA",
+  };
+
   return (
     <>
       <StatusBar style="dark" backgroundColor="#FFFFFF" />
       <Tabs
         screenOptions={{
-          tabBarActiveTintColor: "#FF6B6B", // primary-500 (coral/orange)
-          tabBarInactiveTintColor: "#AAAAAA", // accent-gray
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.accentGray,
+
           tabBarStyle: {
-            backgroundColor: "#FFFFFF", // background-white
-            borderTopWidth: 0,
+            backgroundColor: colors.background,
+            borderTopColor: colors.accentGray,
+            borderTopWidth: 1,
             paddingBottom: 20, // Increased for iPhone safe area
             paddingTop: 8,
             height: 80, // Increased height to accommodate padding

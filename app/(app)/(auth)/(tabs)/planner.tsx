@@ -1,10 +1,11 @@
+import { Button } from "@/components/ui";
 import React from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const PlannerPage = () => {
   return (
-    <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-background" edges={["top"]}>
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ paddingBottom: 20 }}
@@ -12,10 +13,10 @@ const PlannerPage = () => {
         <View className="p-4">
           {/* Header - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-3xl font-black text-gray-800 mb-2">
+            <Text className="text-3xl font-black text-text mb-2">
               Meal Planner 📅
             </Text>
-            <Text className="text-gray-600 text-lg font-semibold">
+            <Text className="text-text-muted text-lg font-semibold">
               Plan your meals for the week
             </Text>
           </View>
@@ -54,16 +55,16 @@ const PlannerPage = () => {
           </View>
 
           {/* Generate Plan Button - Duolingo Style */}
-          <TouchableOpacity className="bg-primary mb-6 py-5 rounded-3xl flex-row items-center justify-center shadow-sm">
+          <Button className="mb-6">
             <Text className="text-white text-2xl mr-3">✨</Text>
             <Text className="text-white font-black text-xl">
               Generate Meal Plan
             </Text>
-          </TouchableOpacity>
+          </Button>
 
           {/* Today's Plan - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-gray-800 mb-4">
+            <Text className="text-2xl font-black text-text mb-4">
               Today&apos;s Plan 🎯
             </Text>
             <View className="bg-white rounded-3xl p-5 shadow-sm border-2 border-accent-light">
@@ -106,7 +107,7 @@ const PlannerPage = () => {
 
           {/* Weekly Overview - Duolingo Style */}
           <View>
-            <Text className="text-2xl font-black text-gray-800 mb-4">
+            <Text className="text-2xl font-black text-text mb-4">
               This Week 📊
             </Text>
             <View className="bg-white rounded-3xl p-5 shadow-sm border-2 border-accent-light">

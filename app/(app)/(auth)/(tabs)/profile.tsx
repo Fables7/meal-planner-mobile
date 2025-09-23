@@ -1,3 +1,5 @@
+import { useTheme } from "@/components/providers/ThemeProvider";
+import { Button } from "@/components/ui";
 import { useAuth } from "@clerk/clerk-expo";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
@@ -20,9 +22,10 @@ const ProfilePage = () => {
   const [showMacrosForm, setShowMacrosForm] = useState(false);
   const macrosData = useQuery(api.userSettings.getMacros);
   const { resetForm } = useMacrosForm();
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-background" edges={["top"]}>
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ paddingBottom: 20 }}
@@ -69,7 +72,7 @@ const ProfilePage = () => {
 
           {/* Macro Settings Section - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-gray-800 mb-4">
+            <Text className="text-2xl font-black text-text mb-4">
               Nutrition Goals 🎯
             </Text>
             <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
@@ -114,7 +117,7 @@ const ProfilePage = () => {
 
           {/* Avatar Customization - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-gray-800 mb-4">
+            <Text className="text-2xl font-black text-text mb-4">
               Avatar & Rewards 🎨
             </Text>
             <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
@@ -156,7 +159,7 @@ const ProfilePage = () => {
 
           {/* App Preferences - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-gray-800 mb-4">
+            <Text className="text-2xl font-black text-text mb-4">
               App Preferences ⚙️
             </Text>
             <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
@@ -193,7 +196,8 @@ const ProfilePage = () => {
                   </View>
                 </View>
                 <Switch
-                  value={false}
+                  onValueChange={toggleTheme}
+                  value={theme === "dark" ? true : false}
                   trackColor={{ false: "#d1d5db", true: "#10b981" }}
                 />
               </View>
@@ -202,7 +206,7 @@ const ProfilePage = () => {
 
           {/* Account Section - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-gray-800 mb-4">
+            <Text className="text-2xl font-black text-text mb-4">
               Account 👤
             </Text>
             <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
@@ -237,13 +241,10 @@ const ProfilePage = () => {
           </View>
 
           {/* Sign Out Button - Duolingo Style */}
-          <TouchableOpacity
-            className="bg-secondary-red py-5 rounded-3xl flex-row items-center justify-center shadow-sm"
-            onPress={() => signOut()}
-          >
+          <Button onPress={() => signOut()}>
             <Text className="text-white text-2xl mr-3">🚪</Text>
             <Text className="text-white font-black text-xl">Sign Out</Text>
-          </TouchableOpacity>
+          </Button>
         </View>
       </ScrollView>
 

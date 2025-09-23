@@ -12,17 +12,14 @@ import {
   Poppins_700Bold,
   useFonts,
 } from "@expo-google-fonts/poppins";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
+
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import * as Sentry from "@sentry/react-native";
 import { ConvexReactClient } from "convex/react";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 import { Slot, SplashScreen } from "expo-router";
 import { useEffect } from "react";
-import { LogBox, useColorScheme } from "react-native";
+import { LogBox } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "./global.css";
 
@@ -96,16 +93,12 @@ const InitialLayout = () => {
 };
 
 const RootLayout = () => {
-  const colorScheme = useColorScheme();
-
   return (
     <ClerkProvider publishableKey={publishableKey!} tokenCache={tokenCache}>
       <ClerkLoaded>
         <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
           <GestureHandlerRootView style={{ flex: 1 }}>
-            <ThemeProvider
-              value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-            >
+            <ThemeProvider>
               <InitialLayout />
             </ThemeProvider>
           </GestureHandlerRootView>

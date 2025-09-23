@@ -12,7 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const MealsPage = () => {
   return (
-    <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-background" edges={["top"]}>
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1"
@@ -25,10 +25,10 @@ const MealsPage = () => {
             <View className="p-4">
               {/* Header - Duolingo Style */}
               <View className="mb-6">
-                <Text className="text-3xl font-black text-gray-800 mb-2">
+                <Text className="text-3xl font-black text-text mb-2">
                   My Meals 🍽️
                 </Text>
-                <Text className="text-gray-600 text-lg font-semibold">
+                <Text className="text-text-muted text-lg font-semibold">
                   Manage your meal recipes
                 </Text>
               </View>
@@ -84,7 +84,7 @@ const MealsPage = () => {
 
               {/* Meals List - Duolingo Style */}
               <View>
-                <Text className="text-2xl font-black text-gray-800 mb-4">
+                <Text className="text-2xl font-black text-text mb-4">
                   Your Meals 📚
                 </Text>
 

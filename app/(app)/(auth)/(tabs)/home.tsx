@@ -6,7 +6,7 @@ import { Button } from "../../../../components/ui/Button";
 
 const HomePage = () => {
   return (
-    <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-background" edges={["top"]}>
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ paddingBottom: 20 }}
@@ -56,25 +56,25 @@ const HomePage = () => {
           {/* Today's Meals - Duolingo Style */}
           <View className="mb-6">
             <View className="flex-row justify-between items-center mb-4">
-              <Text className="text-xl font-black text-gray-800">
+              <Text className="text-xl font-black text-text">
                 Today&apos;s Meals 🍽️
               </Text>
-              <TouchableOpacity className="bg-orange-400 px-4 py-2 rounded-2xl">
+              <Button className="bg-orange-400">
                 <Text className="text-white font-bold text-sm">View All</Text>
-              </TouchableOpacity>
+              </Button>
             </View>
 
-            <View className="bg-white rounded-3xl p-5 shadow-sm border-2 border-green-100">
+            <View className="bg-card rounded-3xl p-5 shadow-sm border-2 border-green-100">
               <View className="flex-row justify-between items-center mb-3">
                 <View className="flex-row items-center">
                   <View className="bg-yellow-400 w-3 h-3 rounded-full mr-2"></View>
-                  <Text className="text-gray-600 font-bold">Breakfast</Text>
+                  <Text className="text-text font-bold">Breakfast</Text>
                 </View>
-                <Text className="text-sm text-gray-500 font-semibold">
+                <Text className="text-sm text-text-muted font-semibold">
                   8:00 AM
                 </Text>
               </View>
-              <Text className="text-gray-800 font-black text-lg mb-3">
+              <Text className="text-text font-black text-lg mb-3">
                 Oatmeal with Berries 🥣
               </Text>
               <View className="flex-row gap-3">
@@ -104,15 +104,15 @@ const HomePage = () => {
 
           {/* Quick Actions - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-xl font-black text-gray-800 mb-4">
+            <Text className="text-xl font-black text-text mb-4">
               Quick Actions ⚡
             </Text>
             <View className="flex-row gap-4">
-              <Button className="flex-1 ">
-                <Text className=" text-2xl mr-2">➕</Text>
-                <Text className="font-black">Add Meal</Text>
+              <Button className="flex-1 text-white ">
+                <Text className="text-2xl mr-2">➕</Text>
+                <Text>Add Meal</Text>
               </Button>
-              <Button variant="primary" className="flex-1">
+              <Button className="flex-1 ">
                 <Text className=" text-2xl mr-2">📅</Text>
                 <Text className=" font-black text-base">Plan Week</Text>
               </Button>
@@ -121,19 +121,19 @@ const HomePage = () => {
 
           {/* Recent Activity - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-xl font-black text-gray-800 mb-4">
+            <Text className="text-xl font-black text-text mb-4">
               Recent Activity 🎯
             </Text>
-            <View className="bg-white rounded-3xl p-5 shadow-sm border-2 border-blue-100">
+            <View className="bg-card rounded-3xl p-5 shadow-sm border-2 border-blue-100">
               <View className="flex-row items-center mb-4">
                 <View className="bg-green-500 p-3 rounded-2xl mr-4">
                   <Text className="text-white text-xl">✅</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-gray-800 font-black text-base">
+                  <Text className="text-text font-black text-base">
                     Meal logged successfully! 🎉
                   </Text>
-                  <Text className="text-gray-500 text-sm font-semibold">
+                  <Text className="text-text-muted text-sm font-semibold">
                     2 hours ago
                   </Text>
                 </View>
@@ -143,10 +143,10 @@ const HomePage = () => {
                   <Text className="text-white text-xl">🏆</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-gray-800 font-black text-base">
+                  <Text className="text-text font-black text-base">
                     7-day streak achieved! 🔥
                   </Text>
-                  <Text className="text-gray-500 text-sm font-semibold">
+                  <Text className="text-text-muted text-sm font-semibold">
                     Yesterday
                   </Text>
                 </View>
@@ -156,10 +156,10 @@ const HomePage = () => {
                   <Text className="text-white text-xl">⭐</Text>
                 </View>
                 <View className="flex-1">
-                  <Text className="text-gray-800 font-black text-base">
+                  <Text className="text-text font-black text-base">
                     New recipe unlocked! 🍳
                   </Text>
-                  <Text className="text-gray-500 text-sm font-semibold">
+                  <Text className="text-text-muted text-sm font-semibold">
                     3 days ago
                   </Text>
                 </View>
@@ -169,7 +169,7 @@ const HomePage = () => {
 
           {/* Rewards Section - Duolingo Style */}
           <View>
-            <Text className="text-xl font-black text-gray-800 mb-4">
+            <Text className="text-xl font-black text-text mb-4">
               Rewards 🎁
             </Text>
             <TouchableOpacity className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-3xl p-6 flex-row items-center justify-between shadow-sm">

@@ -1,80 +1,77 @@
-import React from "react";
-import {
-  ActivityIndicator,
-  TouchableOpacity,
-  TouchableOpacityProps,
-} from "react-native";
-import { cn } from "../../lib/utils";
+// components/ui/button.tsx
+import { cn } from "@/lib/utils"; // simple utility: (...classes) => classes.filter(Boolean).join(" ")
+import { cva, type VariantProps } from "class-variance-authority";
+import { ActivityIndicator, Pressable, Text } from "react-native";
 
-// Button variants using our design system colors (like shadcn)
-const buttonVariants = {
-  variant: {
-    default:
-      "bg-white text-black border-slate-200 border-2 border-b-4 active:border-b-2",
-    primary:
-      "bg-sky-400 text-primary-foreground border-sky-500 border-1 border-sky-500 border-b-4 active:border-b-2",
-  },
-  size: {
-    default: "px-6 py-4 rounded-2xl h-20 text-lg font-semibold",
-    sm: "px-4 py-3 rounded-xl text-base font-medium",
-    lg: "px-8 py-5 rounded-3xl h-24 text-xl font-bold",
-    icon: "w-12 h-12 rounded-2xl text-2xl",
-    rounded: "rounded-full px-6 py-4 text-lg font-semibold",
-  },
-} as const;
+const buttonVariants = cva(
+  "flex-row items-center justify-center rounded-xl font-medium",
+  {
+    variants: {
+      variant: {
+        default:
+          "bg-primary border-primary-700 border-2 border-b-8 text-white active:border-b-2",
+        destructive: "bg-red-600 text-white",
+        outline: "border border-gray-300 bg-transparent text-black",
+        ghost: "bg-transparent text-black",
+        link: "bg-transparent text-blue-600 underline",
+      },
+      size: {
+        sm: "px-3 py-2 text-sm",
+        md: "px-4 py-3 text-base",
+        lg: "px-5 py-4 text-lg",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "md",
+    },
+  }
+);
 
-export interface ButtonProps extends TouchableOpacityProps {
-  variant?: keyof typeof buttonVariants.variant;
-  size?: keyof typeof buttonVariants.size;
+interface ButtonProps
+  extends React.ComponentProps<typeof Pressable>,
+    VariantProps<typeof buttonVariants> {
+  isLoading?: boolean;
   children: React.ReactNode;
-  loading?: boolean;
-  disabled?: boolean;
-  className?: string;
 }
 
-export const Button = React.memo(function Button({
-  variant = "default",
-  size = "default",
+export function Button({
   children,
-  loading = false,
-  disabled = false,
+  variant,
+  size,
+  isLoading,
   className,
-  style,
+  disabled,
   ...props
 }: ButtonProps) {
-  const isDisabled = disabled || loading;
-
-  const buttonClasses = cn(
-    "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-bold ring-offset-background transition-colors disabled:opacity-50 uppercase tracking-wide",
-    buttonVariants.variant[variant],
-    buttonVariants.size[size],
-    isDisabled && "opacity-50",
-    className
-  );
-
   return (
-    <TouchableOpacity
-      className={buttonClasses}
-      style={style}
-      disabled={isDisabled}
-      activeOpacity={0.8}
+    <Pressable
+      disabled={disabled || isLoading}
+      className={cn(buttonVariants({ variant, size }), className)}
+      style={({ pressed }) => {
+        const baseOpacity = disabled || isLoading ? 0.6 : 1;
+        const pressOpacity =
+          pressed && !disabled && !isLoading ? 0.7 : baseOpacity;
+        return { opacity: pressOpacity };
+      }}
       {...props}
     >
-      {loading && (
-        <ActivityIndicator
-          size="small"
-          //   color={
-          //     variant === "outline" || variant === "ghost" || variant === "link"
-          //       ? "#FF6B6B" // primary color
-          //       : "#FFFFFF" // default white for all other variants
-          //   }
-          style={{ marginRight: 8 }}
-        />
+      {isLoading ? (
+        <ActivityIndicator color="white" />
+      ) : (
+        <Text
+          className={cn(
+            "font-semibold",
+            variant === "outline" || variant === "ghost"
+              ? "text-black"
+              : variant === "link"
+                ? "text-blue-600"
+                : "text-white"
+          )}
+        >
+          {children}
+        </Text>
       )}
-      {children}
-    </TouchableOpacity>
+    </Pressable>
   );
-});
-
-// Export button variants for external use
-export { buttonVariants };
+}

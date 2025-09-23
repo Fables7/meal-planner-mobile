@@ -98,7 +98,7 @@ const IngredientsPage = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-background" edges={["top"]}>
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -112,10 +112,10 @@ const IngredientsPage = () => {
             <View className="p-4">
               {/* Header - Duolingo Style */}
               <View className="mb-6">
-                <Text className="text-3xl font-black text-gray-800 mb-2">
+                <Text className="text-3xl font-black text-text mb-2">
                   Ingredients 🥬
                 </Text>
-                <Text className="text-gray-600 text-lg font-semibold">
+                <Text className="text-text-muted text-lg font-semibold">
                   Manage your ingredient database
                 </Text>
               </View>
@@ -256,7 +256,7 @@ const IngredientsPage = () => {
 
               {/* Ingredients List - Duolingo Style */}
               <View>
-                <Text className="text-2xl font-black text-gray-800 mb-4">
+                <Text className="text-2xl font-black text-text mb-4">
                   Your Ingredients 📚
                 </Text>
 
