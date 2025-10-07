@@ -2,66 +2,42 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { getUser } from "./auth";
 
-// Query to get all ingredients for the current user
-export const list = query({
-  args: {},
-  handler: async (ctx) => {
-    const user = await getUser(ctx);
-
-    const ingredients = await ctx.db
-      .query("ingredients")
-      .withIndex("byUserId", (q) => q.eq("userId", user._id))
-      .collect();
-
-    return ingredients;
-  },
-});
-
-// Query to get ingredients by type
-export const listByType = query({
+// Query to search and filter ingredients efficiently
+export const searchAndFilter = query({
   args: {
-    type: v.union(
-      v.literal("PANTRY"),
-      v.literal("REFRIGERATED"),
-      v.literal("STAPLES"),
-      v.literal("PERISHABLE"),
-      v.literal("FREEZER")
+    searchTerm: v.optional(v.string()),
+    type: v.optional(
+      v.union(
+        v.literal("PANTRY"),
+        v.literal("STAPLES"),
+        v.literal("PERISHABLE"),
+        v.literal("FREEZER")
+      )
     ),
   },
   handler: async (ctx, args) => {
     const user = await getUser(ctx);
 
-    const ingredients = await ctx.db
+    let query = ctx.db
       .query("ingredients")
-      .withIndex("byUserId", (q) => q.eq("userId", user._id))
-      .filter((q) => q.eq(q.field("type"), args.type))
-      .collect();
+      .withIndex("byUserId", (q) => q.eq("userId", user._id));
+
+    // If filtering by type, use the index for better performance
+    if (args.type) {
+      query = query.filter((q) => q.eq(q.field("type"), args.type));
+    }
+
+    const ingredients = await query.collect();
+
+    // Apply search filter on the server side
+    if (args.searchTerm && args.searchTerm.trim() !== "") {
+      const searchTerm = args.searchTerm.trim().toLowerCase();
+      return ingredients.filter((ingredient) =>
+        ingredient.name.toLowerCase().includes(searchTerm)
+      );
+    }
 
     return ingredients;
-  },
-});
-
-// Query to search ingredients by name
-export const search = query({
-  args: { searchTerm: v.string() },
-  handler: async (ctx, args) => {
-    const user = await getUser(ctx);
-
-    const ingredients = await ctx.db
-      .query("ingredients")
-      .withIndex("byUserId", (q) => q.eq("userId", user._id))
-      .filter((q) =>
-        q.or(
-          q.eq(q.field("name"), args.searchTerm),
-          q.gt(q.field("name"), args.searchTerm)
-        )
-      )
-      .collect();
-
-    // Filter by search term (case insensitive)
-    return ingredients.filter((ingredient) =>
-      ingredient.name.toLowerCase().includes(args.searchTerm.toLowerCase())
-    );
   },
 });
 
@@ -85,7 +61,6 @@ export const create = mutation({
     costPerPurchase: v.number(),
     type: v.union(
       v.literal("PANTRY"),
-      v.literal("REFRIGERATED"),
       v.literal("STAPLES"),
       v.literal("PERISHABLE"),
       v.literal("FREEZER")
@@ -158,7 +133,6 @@ export const update = mutation({
     type: v.optional(
       v.union(
         v.literal("PANTRY"),
-        v.literal("REFRIGERATED"),
         v.literal("STAPLES"),
         v.literal("PERISHABLE"),
         v.literal("FREEZER")
@@ -237,7 +211,7 @@ export const addSampleIngredients = mutation({
         purchaseSize: 1,
         purchaseUnit: "kg" as const,
         costPerPurchase: 8.99,
-        type: "REFRIGERATED" as const,
+        type: "PERISHABLE" as const,
         nutritionQuantity: 100,
         nutritionUnit: "g" as const,
         calories: 165,
@@ -276,7 +250,7 @@ export const addSampleIngredients = mutation({
         purchaseSize: 1,
         purchaseUnit: "L" as const,
         costPerPurchase: 3.99,
-        type: "REFRIGERATED" as const,
+        type: "PERISHABLE" as const,
         nutritionQuantity: 100,
         nutritionUnit: "ml" as const,
         calories: 24,

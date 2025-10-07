@@ -7,4 +7,4 @@ const config = getSentryExpoConfig(__dirname, {
   annotateReactComponents: true
 })
  
-module.exports = withNativeWind(config, { input: './app/global.css' })
+module.exports = withNativeWind(config, { input: './global.css', inlineRem: 16 })

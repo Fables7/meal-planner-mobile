@@ -1,5 +1,5 @@
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { Ionicons } from "@expo/vector-icons";
+import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
@@ -20,6 +20,11 @@ const Layout = () => {
         screenOptions={{
           tabBarActiveTintColor: colors.primary,
           tabBarInactiveTintColor: colors.accentGray,
+          tabBarLabel: "",
+          tabBarIconStyle: {
+            height: 35,
+            width: 35,
+          },
 
           tabBarStyle: {
             backgroundColor: colors.background,
@@ -27,13 +32,14 @@ const Layout = () => {
             borderTopWidth: 1,
             paddingBottom: 20, // Increased for iPhone safe area
             paddingTop: 8,
-            height: 80, // Increased height to accommodate padding
+            height: 85, // Increased height to accommodate padding
             paddingHorizontal: 16, // Add horizontal padding
             shadowColor: "#000",
             shadowOffset: {
               width: 0,
               height: -2,
             },
+
             shadowOpacity: 0.1,
             shadowRadius: 4,
             elevation: 8,
@@ -52,7 +58,7 @@ const Layout = () => {
             title: "Home",
             headerShown: false,
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="home-outline" size={size} color={color} />
+              <FontAwesome name="home" size={35} color={color} />
             ),
           }}
         />
@@ -62,7 +68,7 @@ const Layout = () => {
             title: "Planner",
             headerShown: false,
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="calendar-outline" size={size} color={color} />
+              <FontAwesome name="calendar" size={30} color={color} />
             ),
           }}
         />
@@ -72,7 +78,7 @@ const Layout = () => {
             title: "Meals",
             headerShown: false,
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="restaurant-outline" size={size} color={color} />
+              <Ionicons name="restaurant" size={30} color={color} />
             ),
           }}
         />
@@ -82,7 +88,7 @@ const Layout = () => {
             title: "Ingredients",
             headerShown: false,
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="leaf-outline" size={size} color={color} />
+              <FontAwesome name="shopping-basket" size={30} color={color} />
             ),
           }}
         />
@@ -92,7 +98,7 @@ const Layout = () => {
             title: "Profile",
             headerShown: false,
             tabBarIcon: ({ color, size }) => (
-              <Ionicons name="person-outline" size={size} color={color} />
+              <FontAwesome name="user-circle-o" size={30} color={color} />
             ),
           }}
         />

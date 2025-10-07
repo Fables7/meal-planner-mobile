@@ -15,7 +15,20 @@ export const themes = {
     "--color-primary-900": "#7f1d1d",
     "--color-primary": "#FF6B6B", // DEFAULT
 
-    // Secondary colors
+    // Secondary colors with all shades
+    "--color-secondary-50": "#fff7ed",
+    "--color-secondary-100": "#ffedd5",
+    "--color-secondary-200": "#fed7aa",
+    "--color-secondary-300": "#fdba74",
+    "--color-secondary-400": "#fb923c",
+    "--color-secondary-500": "#FFB56B",
+    "--color-secondary-600": "#ea580c",
+    "--color-secondary-700": "#c2410c",
+    "--color-secondary-800": "#9a3412",
+    "--color-secondary-900": "#7c2d12",
+    "--color-secondary": "#FFB56B", // DEFAULT
+
+    // Legacy secondary colors (keeping for backward compatibility)
     "--color-secondary-red": "#FF4B4B",
     "--color-secondary-yellow": "#FFC800",
     "--color-secondary-blue": "#1CB0F6",
@@ -49,7 +62,20 @@ export const themes = {
     "--color-primary-900": "#7f1d1d",
     "--color-primary": "#FF6B6B", // DEFAULT
 
-    // Secondary colors
+    // Secondary colors with all shades
+    "--color-secondary-50": "#fff7ed",
+    "--color-secondary-100": "#ffedd5",
+    "--color-secondary-200": "#fed7aa",
+    "--color-secondary-300": "#fdba74",
+    "--color-secondary-400": "#fb923c",
+    "--color-secondary-500": "#FFB56B",
+    "--color-secondary-600": "#ea580c",
+    "--color-secondary-700": "#c2410c",
+    "--color-secondary-800": "#9a3412",
+    "--color-secondary-900": "#7c2d12",
+    "--color-secondary": "#FFB56B", // DEFAULT
+
+    // Legacy secondary colors (keeping for backward compatibility)
     "--color-secondary-red": "#FF6B6B",
     "--color-secondary-yellow": "#FFD700",
     "--color-secondary-blue": "#4FC3F7",

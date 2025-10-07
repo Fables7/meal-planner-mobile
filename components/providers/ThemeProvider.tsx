@@ -1,7 +1,8 @@
+import { getStoredTheme, setStoredTheme, ThemeMode } from "@/lib/themeStorage";
 import { themes } from "@/utils/color-theme";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { View } from "react-native";
 
 interface ThemeProviderProps {
@@ -9,7 +10,7 @@ interface ThemeProviderProps {
 }
 
 type ThemeContextType = {
-  theme: "light" | "dark";
+  theme: ThemeMode;
   toggleTheme: () => void;
 };
 
@@ -19,15 +20,32 @@ export const ThemeContext = createContext<ThemeContextType>({
 });
 
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
-  const [currentTheme, setCurrentTheme] = useState<"light" | "dark">("light");
+  const [currentTheme, setCurrentTheme] = useState<ThemeMode>("light");
+  const [isThemeLoaded, setIsThemeLoaded] = useState(false);
 
-  console.log("ThemeProvider - currentTheme:", currentTheme);
+  useEffect(() => {
+    const loadTheme = async () => {
+      const savedTheme = await getStoredTheme();
+      if (savedTheme) {
+        setCurrentTheme(savedTheme);
+        colorScheme.set(savedTheme);
+      }
+      setIsThemeLoaded(true);
+    };
 
-  const toggleTheme = () => {
+    loadTheme();
+  }, []);
+
+  const toggleTheme = async () => {
     const newTheme = currentTheme === "light" ? "dark" : "light";
     setCurrentTheme(newTheme);
     colorScheme.set(newTheme);
+    await setStoredTheme(newTheme);
   };
+
+  if (!isThemeLoaded) {
+    return null;
+  }
 
   return (
     <ThemeContext.Provider value={{ theme: currentTheme, toggleTheme }}>

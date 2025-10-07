@@ -1,5 +1,7 @@
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { Button } from "@/components/ui";
+import { Progress } from "@/components/ui/progress";
+import { Text } from "@/components/ui/text";
 import { useAuth } from "@clerk/clerk-expo";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
@@ -8,7 +10,6 @@ import {
   Modal,
   ScrollView,
   Switch,
-  Text,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -34,7 +35,7 @@ const ProfilePage = () => {
           {/* Profile Header with Gamification - Duolingo Style */}
           <View className="bg-primary rounded-3xl p-6 mb-6 shadow-sm">
             <View className="items-center mb-4">
-              <View className="w-24 h-24 bg-white rounded-3xl items-center justify-center mb-3 shadow-lg">
+              <View className="w-24 h-24 bg-card rounded-3xl items-center justify-center mb-3 shadow-lg">
                 <Text className="text-4xl">👤</Text>
               </View>
               <Text className="text-white text-2xl font-black">John Doe</Text>
@@ -44,26 +45,27 @@ const ProfilePage = () => {
             </View>
 
             {/* Stats Row - Duolingo Style */}
-            <View className="flex-row justify-between gap-2">
-              <View className="items-center bg-white rounded-2xl p-4 flex-1 shadow-sm">
-                <Text className="text-3xl font-black text-primary">1,250</Text>
-                <Text className="text-sm font-semibold text-accent-gray">
-                  XP
-                </Text>
+            <View className="mt-2">
+              <Text className="text-white text-center text-sm font-bold">
+                100/200
+              </Text>
+              <View className="flex-row justify-between items-center mb-4 gap-2">
+                <Text className="text-white text-lg font-bold">XP</Text>
+                <View className="flex-1">
+                  <Progress value={50} className="w-full" />
+                </View>
               </View>
-              <View className="items-center bg-white rounded-2xl p-4 flex-1 shadow-sm">
-                <Text className="text-3xl font-black text-secondary-yellow">
-                  7
-                </Text>
-                <Text className="text-sm font-semibold text-accent-gray">
+            </View>
+            <View className="flex-row justify-between gap-2">
+              <View className="items-center bg-card rounded-2xl p-4 flex-1 shadow-sm">
+                <Text className="text-3xl font-black ">7</Text>
+                <Text className="text-sm font-semibold text-secondary-foreground">
                   🔥 Streak
                 </Text>
               </View>
-              <View className="items-center bg-white rounded-2xl p-4 flex-1 shadow-sm">
-                <Text className="text-3xl font-black text-secondary-blue">
-                  45
-                </Text>
-                <Text className="text-sm font-semibold text-accent-gray">
+              <View className="items-center bg-card rounded-2xl p-4 flex-1 shadow-sm">
+                <Text className="text-3xl font-black ">45</Text>
+                <Text className="text-sm font-semibold text-secondary-foreground">
                   💎 Coins
                 </Text>
               </View>
@@ -72,21 +74,19 @@ const ProfilePage = () => {
 
           {/* Macro Settings Section - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-text mb-4">
+            <Text className="text-2xl font-black  mb-4">
               Nutrition Goals 🎯
             </Text>
-            <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
+            <View className="bg-card rounded-3xl shadow-sm ">
               <TouchableOpacity
-                className="p-4 border-b border-gray-100 flex-row items-center justify-between"
+                className="p-4 border-b border-background  flex-row items-center justify-between"
                 onPress={() => setShowMacrosForm(true)}
               >
                 <View className="flex-row items-center">
                   <Ionicons name="fitness-outline" size={24} color="#10b981" />
                   <View className="ml-3 flex-1">
-                    <Text className="text-gray-900 font-medium">
-                      Macro Settings
-                    </Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Macro Settings</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       {macrosData ? Math.round(macrosData.calorieGoal) : 1500}{" "}
                       cal • {macrosData?.proteinPercent || 30}%P •{" "}
                       {macrosData?.carbPercent || 40}%C •{" "}
@@ -98,14 +98,12 @@ const ProfilePage = () => {
                 <Ionicons name="chevron-forward" size={20} color="#6b7280" />
               </TouchableOpacity>
 
-              <TouchableOpacity className="p-4 border-b border-gray-100 flex-row items-center justify-between">
+              <TouchableOpacity className="p-4 flex-row items-center justify-between">
                 <View className="flex-row items-center">
                   <Ionicons name="scale-outline" size={24} color="#10b981" />
                   <View className="ml-3">
-                    <Text className="text-gray-900 font-medium">
-                      Weight Goals
-                    </Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Weight Goals</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       Track your weight progress
                     </Text>
                   </View>
@@ -117,11 +115,11 @@ const ProfilePage = () => {
 
           {/* Avatar Customization - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-text mb-4">
+            <Text className="text-2xl font-black  mb-4">
               Avatar & Rewards 🎨
             </Text>
-            <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
-              <TouchableOpacity className="p-4 border-b border-gray-100 flex-row items-center justify-between">
+            <View className="bg-card rounded-3xl shadow-sm ">
+              <TouchableOpacity className="p-4 border-b border-background flex-row items-center justify-between">
                 <View className="flex-row items-center">
                   <Ionicons
                     name="person-circle-outline"
@@ -129,10 +127,8 @@ const ProfilePage = () => {
                     color="#10b981"
                   />
                   <View className="ml-3">
-                    <Text className="text-gray-900 font-medium">
-                      Customize Avatar
-                    </Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Customize Avatar</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       Unlock outfits and cosmetics
                     </Text>
                   </View>
@@ -140,14 +136,12 @@ const ProfilePage = () => {
                 <Ionicons name="chevron-forward" size={20} color="#6b7280" />
               </TouchableOpacity>
 
-              <TouchableOpacity className="p-4 border-b border-gray-100 flex-row items-center justify-between">
+              <TouchableOpacity className="p-4  flex-row items-center justify-between">
                 <View className="flex-row items-center">
                   <Ionicons name="trophy-outline" size={24} color="#10b981" />
                   <View className="ml-3">
-                    <Text className="text-gray-900 font-medium">
-                      Achievements
-                    </Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Achievements</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       View your progress and badges
                     </Text>
                   </View>
@@ -159,11 +153,11 @@ const ProfilePage = () => {
 
           {/* App Preferences - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-text mb-4">
+            <Text className="text-2xl font-black  mb-4">
               App Preferences ⚙️
             </Text>
-            <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
-              <View className="p-4 border-b border-gray-100 flex-row items-center justify-between">
+            <View className="bg-card rounded-3xl shadow-sm ">
+              <View className="p-4 border-b border-background flex-row items-center justify-between">
                 <View className="flex-row items-center">
                   <Ionicons
                     name="notifications-outline"
@@ -171,10 +165,8 @@ const ProfilePage = () => {
                     color="#10b981"
                   />
                   <View className="ml-3">
-                    <Text className="text-gray-900 font-medium">
-                      Meal Reminders
-                    </Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Meal Reminders</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       Get notified about meal times
                     </Text>
                   </View>
@@ -185,12 +177,12 @@ const ProfilePage = () => {
                 />
               </View>
 
-              <View className="p-4 border-b border-gray-100 flex-row items-center justify-between">
+              <View className="p-4  flex-row items-center justify-between">
                 <View className="flex-row items-center">
                   <Ionicons name="moon-outline" size={24} color="#10b981" />
                   <View className="ml-3">
-                    <Text className="text-gray-900 font-medium">Dark Mode</Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Dark Mode</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       Switch to dark theme
                     </Text>
                   </View>
@@ -206,16 +198,14 @@ const ProfilePage = () => {
 
           {/* Account Section - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-text mb-4">
-              Account 👤
-            </Text>
-            <View className="bg-white rounded-3xl shadow-sm border-2 border-accent-light">
-              <TouchableOpacity className="p-4 border-b border-gray-100 flex-row items-center justify-between">
+            <Text className="text-2xl font-black  mb-4">Account 👤</Text>
+            <View className="bg-card rounded-3xl shadow-sm ">
+              <TouchableOpacity className="p-4 border-b border-background flex-row items-center justify-between">
                 <View className="flex-row items-center">
                   <Ionicons name="person-outline" size={24} color="#10b981" />
                   <View className="ml-3">
-                    <Text className="text-gray-900 font-medium">Profile</Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Profile</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       Manage your account details
                     </Text>
                   </View>
@@ -223,14 +213,12 @@ const ProfilePage = () => {
                 <Ionicons name="chevron-forward" size={20} color="#6b7280" />
               </TouchableOpacity>
 
-              <TouchableOpacity className="p-4 border-b border-gray-100 flex-row items-center justify-between">
+              <TouchableOpacity className="p-4  flex-row items-center justify-between">
                 <View className="flex-row items-center">
                   <Ionicons name="download-outline" size={24} color="#10b981" />
                   <View className="ml-3">
-                    <Text className="text-gray-900 font-medium">
-                      Export Data
-                    </Text>
-                    <Text className="text-gray-500 text-sm">
+                    <Text className=" font-medium">Export Data</Text>
+                    <Text className="text-secondary-foreground text-sm">
                       Download your meal plans
                     </Text>
                   </View>
@@ -241,9 +229,9 @@ const ProfilePage = () => {
           </View>
 
           {/* Sign Out Button - Duolingo Style */}
-          <Button onPress={() => signOut()}>
-            <Text className="text-white text-2xl mr-3">🚪</Text>
-            <Text className="text-white font-black text-xl">Sign Out</Text>
+          <Button variant="primary" onPress={() => signOut()}>
+            <Text className=" text-2xl mr-3">🚪</Text>
+            <Text className=" font-black text-xl">Sign Out</Text>
           </Button>
         </View>
       </ScrollView>
@@ -258,7 +246,7 @@ const ProfilePage = () => {
         <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
           <View className="flex-1">
             {/* Modal Header */}
-            <View className="bg-white px-6 py-4 border-b border-gray-200">
+            <View className="bg-card px-6 py-4 border-b border-gray-200">
               <View className="flex-row justify-between items-center">
                 <TouchableOpacity onPress={() => setShowMacrosForm(false)}>
                   <Text className="text-lg font-semibold text-gray-600">

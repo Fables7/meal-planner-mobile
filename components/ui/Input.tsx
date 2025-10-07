@@ -13,7 +13,7 @@ export interface InputProps extends TextInputProps {
 
 const inputVariants = {
   variant: {
-    default: "bg-white border-2 border-accent-light rounded-xl",
+    default: "bg-background rounded-xl",
     filled: "bg-accent-light border-0 rounded-xl",
     outlined: "bg-transparent border-2 border-primary rounded-xl",
   },
@@ -35,7 +35,7 @@ export function Input({
   ...props
 }: InputProps) {
   const inputClasses = cn(
-    "text-gray-800 font-medium",
+    "text-foreground font-medium",
     inputVariants.variant[variant],
     inputVariants.size[size],
     error && "border-secondary-red",
@@ -45,13 +45,20 @@ export function Input({
   return (
     <View className={cn("mb-4", containerClassName)}>
       {label && (
-        <Text className="text-gray-700 font-semibold text-base mb-2">
+        <Text className="text-foreground font-semibold text-base mb-2">
           {label}
         </Text>
       )}
       <TextInput
         className={inputClasses}
-        style={style}
+        style={[
+          {
+            textAlignVertical: "center",
+            includeFontPadding: false,
+            lineHeight: undefined,
+          },
+          style,
+        ]}
         placeholderTextColor="#AAAAAA"
         {...props}
       />

@@ -24,7 +24,7 @@ const ingredientSchema = z.object({
     "pt",
   ]),
   costPerPurchase: z.string().min(1, "Cost per purchase is required"),
-  type: z.enum(["PANTRY", "REFRIGERATED", "STAPLES", "PERISHABLE", "FREEZER"]),
+  type: z.enum(["PANTRY", "STAPLES", "PERISHABLE", "FREEZER"]),
   nutritionQuantity: z.string().min(1, "Nutrition quantity is required"),
   nutritionUnit: z.enum([
     "g",

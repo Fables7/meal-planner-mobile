@@ -39,6 +39,21 @@ export type UpdateIngredientData = Partial<
   >
 >;
 
+export type CreateMealData = Omit<
+  Meal & {
+    ingredients: { ingredientId: IngredientId; quantity: number }[];
+  },
+  "_id" | "_creationTime" | "userId" | "createdAt" | "updatedAt"
+>;
+export type UpdateMealData = Partial<
+  Omit<
+    Meal & {
+      ingredients: { ingredientId: IngredientId; quantity: number }[];
+    },
+    "_id" | "_creationTime" | "userId" | "createdAt" | "updatedAt"
+  >
+>;
+
 // Helper types for form data (with string values for inputs)
 export type IngredientFormData = {
   name: string;

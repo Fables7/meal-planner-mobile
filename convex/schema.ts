@@ -17,9 +17,8 @@ export const PurchaseUnit = v.union(
 
 export const IngredientType = v.union(
   v.literal("PANTRY"), // Canned goods, dry goods like oats, rice, pasta
-  v.literal("REFRIGERATED"), // Dairy, meat, eggs, fresh produce
   v.literal("STAPLES"), // Salt, oil, flour, sugar
-  v.literal("PERISHABLE"), // Milk, meat, fresh produce, eggs
+  v.literal("PERISHABLE"), // Dairy, meat, eggs, fresh produce that need refrigeration
   v.literal("FREEZER") // Frozen food
 );
 
@@ -47,6 +46,9 @@ export const UserSettings = {
   carbPercent: v.number(),
   fatPercent: v.number(),
   preventDuplicateMeals: v.optional(v.boolean()), // defaults to true in application logic
+  mealsPerDay: v.optional(v.number()),
+  mealTypes: v.optional(v.array(MealCategory)),
+
   createdAt: v.number(),
   updatedAt: v.number(),
 };
@@ -76,10 +78,12 @@ export const Meal = {
   userId: v.string(),
   name: v.string(),
   notes: v.optional(v.string()),
+  calories: v.number(),
   protein: v.number(),
   carbs: v.number(),
   fat: v.number(),
   category: MealCategory,
+  cost: v.optional(v.number()),
   createdAt: v.number(),
   updatedAt: v.number(),
 };
@@ -95,6 +99,8 @@ export const MealIngredient = {
 export const MealPlan = {
   userId: v.string(),
   weekStart: v.number(), // ISO week start (e.g., Monday) as timestamp
+  totalCost: v.optional(v.number()),
+  estimatedWasteCost: v.optional(v.number()),
   createdAt: v.number(),
   updatedAt: v.number(),
 };
@@ -104,6 +110,7 @@ export const DailyMeal = {
   mealPlanId: v.id("mealPlans"),
   mealId: v.id("meals"),
   date: v.number(), // DateTime as timestamp
+  mealType: MealCategory,
 };
 
 export default defineSchema({

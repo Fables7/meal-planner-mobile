@@ -72,7 +72,6 @@ const EditIngredientModal: React.FC<EditIngredientModalProps> = ({
 
   const ingredientTypes = [
     { value: "PANTRY", label: "🥫 Pantry", emoji: "🥫" },
-    { value: "REFRIGERATED", label: "🧊 Refrigerated", emoji: "🧊" },
     { value: "STAPLES", label: "🧂 Staples", emoji: "🧂" },
     { value: "PERISHABLE", label: "🥬 Perishable", emoji: "🥬" },
     { value: "FREEZER", label: "❄️ Freezer", emoji: "❄️" },

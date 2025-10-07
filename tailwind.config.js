@@ -1,60 +1,109 @@
+const { hairlineWidth } = require('nativewind/theme');
+ 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  // NOTE: Update this to include the paths to all files that contain Nativewind classes.
-  content: [
-    "./app/**/*.{js,jsx,ts,tsx}",
-    "./components/**/*.{js,jsx,ts,tsx}",
-    "./utils/**/*.{js,ts,tsx}",
+  darkMode: 'class',
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
+  safelist: [
+    // Generate all primary color utilities
+    'bg-primary-100', 'bg-primary-200', 'bg-primary-300', 'bg-primary-400', 'bg-primary-500', 'bg-primary-600', 'bg-primary-700', 'bg-primary-800', 'bg-primary-900',
+    'text-primary-100', 'text-primary-200', 'text-primary-300', 'text-primary-400', 'text-primary-500', 'text-primary-600', 'text-primary-700', 'text-primary-800', 'text-primary-900',
+    'border-primary-100', 'border-primary-200', 'border-primary-300', 'border-primary-400', 'border-primary-500', 'border-primary-600', 'border-primary-700', 'border-primary-800', 'border-primary-900',
+    // Generate all secondary color utilities
+    'bg-secondary-50', 'bg-secondary-100', 'bg-secondary-200', 'bg-secondary-300', 'bg-secondary-400', 'bg-secondary-500', 'bg-secondary-600', 'bg-secondary-700', 'bg-secondary-800', 'bg-secondary-900',
+    'text-secondary-50', 'text-secondary-100', 'text-secondary-200', 'text-secondary-300', 'text-secondary-400', 'text-secondary-500', 'text-secondary-600', 'text-secondary-700', 'text-secondary-800', 'text-secondary-900',
+    'border-secondary-50', 'border-secondary-100', 'border-secondary-200', 'border-secondary-300', 'border-secondary-400', 'border-secondary-500', 'border-secondary-600', 'border-secondary-700', 'border-secondary-800', 'border-secondary-900',
+     // Category colors
+    "bg-orange-500",
+    "bg-yellow-500",
+    "bg-purple-400",
+    "bg-red-500",
+    "bg-blue-500",
+    "bg-gray-500",
+
   ],
-  presets: [require("nativewind/preset")],
-  darkMode: 'selector',
+  presets: [require('nativewind/preset')],
   theme: {
     extend: {
       colors: {
-        // Design System Color Palette with all primary shades
+        border: 'hsl(var(--border))',
+        input: 'hsl(var(--input))',
+        ring: 'hsl(var(--ring))',
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
         primary: {
-          50: "var(--color-primary-50)",
-          100: "var(--color-primary-100)",
-          200: "var(--color-primary-200)",
-          300: "var(--color-primary-300)",
-          400: "var(--color-primary-400)",
-          500: "var(--color-primary-500)",
-          600: "var(--color-primary-600)",
-          700: "var(--color-primary-700)",
-          800: "var(--color-primary-800)",
-          900: "var(--color-primary-900)",
-          DEFAULT: "var(--color-primary)",
-        },
-        card: {
-          DEFAULT: "var(--color-card)",
+          DEFAULT: 'hsl(var(--primary))',
+          '100': 'hsl(var(--primary-100))',
+          '200': 'hsl(var(--primary-200))',
+          '300': 'hsl(var(--primary-300))',
+          '400': 'hsl(var(--primary-400))',
+          '500': 'hsl(var(--primary-500))',
+          '600': 'hsl(var(--primary-600))',
+          '700': 'hsl(var(--primary-700))',
+          '800': 'hsl(var(--primary-800))',
+          '900': 'hsl(var(--primary-900))',
+          foreground: 'hsl(var(--primary-foreground))',
         },
         secondary: {
-          red: "var(--color-secondary-red)",
-          yellow: "var(--color-secondary-yellow)",
-          blue: "var(--color-secondary-blue)",
+          DEFAULT: 'hsl(var(--secondary))',
+          '100': 'hsl(var(--secondary-100))',
+          '200': 'hsl(var(--secondary-200))',
+          '300': 'hsl(var(--secondary-300))',
+          '400': 'hsl(var(--secondary-400))',
+          '500': 'hsl(var(--secondary-500))',
+          '600': 'hsl(var(--secondary-600))',
+          '700': 'hsl(var(--secondary-700))',
+          '800': 'hsl(var(--secondary-800))',
+          '900': 'hsl(var(--secondary-900))',
+          foreground: 'hsl(var(--secondary-foreground))',
         },
-        background: {
-          DEFAULT: "var(--color-background)",
-          light: "var(--color-background-light)",
+        destructive: {
+          DEFAULT: 'hsl(var(--destructive))',
+          foreground: 'hsl(var(--destructive-foreground))',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
-          gray: "var(--color-accent-gray)",
-          light: "var(--color-accent-light)",
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
         },
-        text: {
-          DEFAULT: "var(--color-text)",
-          muted: "var(--color-text-muted)",
+        popover: {
+          DEFAULT: 'hsl(var(--popover))',
+          foreground: 'hsl(var(--popover-foreground))',
         },
-        // Legacy colors for compatibility
-        dark: '#131417',
+        card: {
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))',
+        },
       },
-      fontFamily: {
-        Poppins_400Regular: "Poppins_400Regular",
-        Poppins_500Medium: "Poppins_500Medium",
-        Poppins_600SemiBold: "Poppins_600SemiBold",
-        Poppins_700Bold: "Poppins_700Bold",
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
+      },
+      borderWidth: {
+        hairline: hairlineWidth(),
+      },
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
   },
-  plugins: [],
-}
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
+  plugins: [require('tailwindcss-animate')],
+};

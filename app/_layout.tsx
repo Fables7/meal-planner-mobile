@@ -14,6 +14,8 @@ import {
 } from "@expo-google-fonts/poppins";
 
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import "@/global.css";
+import { PortalHost } from "@rn-primitives/portal";
 import * as Sentry from "@sentry/react-native";
 import { ConvexReactClient } from "convex/react";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
@@ -21,7 +23,6 @@ import { Slot, SplashScreen } from "expo-router";
 import { useEffect } from "react";
 import { LogBox } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import "./global.css";
 
 Sentry.init({
   dsn: "https://46a97531295967a27ceb4d6ff4c4f323@o4506277681299456.ingest.us.sentry.io/4510028138741760",
@@ -73,8 +74,6 @@ const InitialLayout = () => {
   }, [fontsLoaded]);
 
   useEffect(() => {
-    console.log(user);
-
     if (user) {
       Sentry.setUser({
         email: user.emailAddresses[0].emailAddress,
@@ -104,6 +103,7 @@ const RootLayout = () => {
           </GestureHandlerRootView>
         </ConvexProviderWithClerk>
       </ClerkLoaded>
+      <PortalHost />
     </ClerkProvider>
   );
 };

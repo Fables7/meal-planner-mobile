@@ -7,9 +7,12 @@ import {
   UpdateIngredientData,
 } from "../types/schema";
 
-export const useIngredients = () => {
-  // Queries
-  const allIngredients = useQuery(api.ingredients.list);
+export const useIngredients = (searchTerm?: string, type?: string) => {
+  // Queries - use server-side filtering when search/filter params are provided
+  const allIngredients = useQuery(api.ingredients.searchAndFilter, {
+    searchTerm: searchTerm || undefined,
+    type: type && type !== "ALL" ? (type as any) : undefined,
+  });
 
   // Mutations
   const createIngredientMutation = useMutation(api.ingredients.create);
