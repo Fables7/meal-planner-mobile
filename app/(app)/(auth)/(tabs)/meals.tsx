@@ -164,7 +164,7 @@ const MealsPage = () => {
                     filteredMeals.map((meal: Meal) => (
                       <View
                         key={meal._id}
-                        className={`bg-card rounded-3xl  mb-4 shadow-sm relative border-gray-700 border-4 border-b-6 flex flex-row gap-4`}
+                        className={`bg-card rounded-3xl  mb-4 shadow-sm relative border-gray-700 border-4 border-b-8 flex flex-row gap-4`}
                       >
                         <View className="flex justify-between flex-1">
                           <View className="flex-row justify-between items-start  p-4  pb-0">
@@ -242,22 +242,21 @@ const MealsPage = () => {
                             )}
 
                             <View
-                              className={`flex-row  items-center bg-background/50 rounded-3xl rounded-tl-none rounded-br-none overflow-hidden`}
+                              className={`flex-row  items-center bg-background/50 rounded-2xl rounded-tl-none rounded-br-none overflow-hidden`}
                             >
-                              <View>
-                                <View
-                                  className={`bg-background px-4 py-3 shadow-lg rounded-tr-3xl rounded-bl-3xl flex-row items-center gap-2 `}
-                                >
-                                  <View className=" h-4 w-4 rounded-full overflow-hidden">
-                                    <View
-                                      className={`flex-1 rounded-full bg-${getCategoryColor(meal.category)}`}
-                                    />
-                                  </View>
-                                  <Text className="font-black text-lg text-white ">
-                                    {meal.calories} Kcl
-                                  </Text>
+                              <View
+                                className={`bg-background px-4 py-3 shadow-lg rounded-tr-3xl rounded-bl-2xl flex-row items-center gap-2 `}
+                              >
+                                <View className=" h-4 w-4 rounded-full overflow-hidden">
+                                  <View
+                                    className={`flex-1 rounded-full bg-${getCategoryColor(meal.category)}`}
+                                  />
                                 </View>
+                                <Text className="font-black text-lg text-white ">
+                                  {meal.calories} Kcl
+                                </Text>
                               </View>
+
                               <View className=" px-3 py-2 rounded-2xl">
                                 <Text className="font-black text-base text-center">
                                   {getCategoryLabel(meal.category)}
