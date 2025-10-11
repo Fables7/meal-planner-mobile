@@ -18,7 +18,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: cn(
-          "bg-background border-gray-400 border-[2px] border-b-8 active:border-b-2 active:bg-background shadow-sm shadow-black/5",
+          "bg-background border-gray-700 border-[2px] border-b-8 active:border-b-2 active:bg-background shadow-sm shadow-black/5",
           Platform.select({ web: "hover:bg-primary/90" })
         ),
         primary: cn(

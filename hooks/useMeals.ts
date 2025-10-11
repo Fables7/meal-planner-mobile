@@ -1,13 +1,22 @@
 import { api } from "@/convex/_generated/api";
-import { CreateMealData, Meal } from "@/types/schema";
+import { CreateMealData, Meal, MealId } from "@/types/schema";
 import { useMutation, useQuery } from "convex/react";
 import { Alert } from "react-native";
 
-export const useMeals = (searchTerm?: string, category?: string) => {
+export const useMeals = (
+  searchTerm?: string,
+  category?: string,
+  id?: string
+) => {
   const allMeals = useQuery(api.meals.searchAndFilter, {
     searchTerm: searchTerm || undefined,
     category: category && category !== "ALL" ? (category as any) : undefined,
   });
+
+  const mealIngredients = useQuery(
+    api.mealIngredients.getByMealId,
+    id ? { mealId: id as MealId } : "skip"
+  );
 
   // Mutations
   const createMealMutation = useMutation(api.meals.create);
@@ -60,6 +69,7 @@ export const useMeals = (searchTerm?: string, category?: string) => {
   };
 
   return {
+    mealIngredients,
     allMeals,
     createMeal,
     deleteMeal,

@@ -18,7 +18,6 @@ import { z } from "zod";
 const mealSchema = z.object({
   name: z.string().min(1, "Name is required"),
   notes: z.string().optional(),
-  //   category: z.enum(MEAL_CATEGORY_TYPES).default(MEAL_CATEGORY_TYPES.BREAKFAST),
   category: z.enum(MEAL_CATEGORY_ARRAY),
   ingredients: z
     .array(
@@ -41,23 +40,26 @@ interface useMealFormRHFProps {
     | null;
   onSuccess?: () => void;
   allIngredients?: Ingredient[];
+  existingMealIngredients?: any[];
 }
 
 export const useMealFormRHF = ({
   meal,
   onSuccess,
   allIngredients = [],
+  existingMealIngredients = [],
 }: useMealFormRHFProps = {}) => {
   const convex = useConvex();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [openUnitDropdowns, setOpenUnitDropdowns] = useState<
     Record<string, boolean>
   >({});
+  const [unitsChanged, setUnitsChanged] = useState(false);
 
   const {
     control,
     handleSubmit,
-    formState: { errors, isValid },
+    formState: { errors, isValid, dirtyFields },
     reset,
     watch,
     setValue,
@@ -136,12 +138,18 @@ export const useMealFormRHF = ({
 
   useEffect(() => {
     if (meal) {
-      reset({
-        name: meal.name,
-        notes: meal.notes,
-        category: meal.category,
-        ingredients: meal.ingredients,
-      });
+      reset(
+        {
+          name: meal.name,
+          notes: meal.notes,
+          category: meal.category,
+          ingredients: meal.ingredients,
+        },
+        {
+          keepDefaultValues: false, // This ensures the form recognizes the new values as the baseline
+        }
+      );
+      setUnitsChanged(false); // Reset units changed flag when loading new meal
     }
   }, [meal, reset]);
 
@@ -155,18 +163,40 @@ export const useMealFormRHF = ({
         ingredients: data.ingredients.map((i) => ({
           ingredientId: i.ingredientId as IngredientId,
           quantity: i.quantity,
+          unit: i.unit,
         })),
       };
 
       if (meal) {
-        // await convex.mutation(api.meals.update, {
-        //     id: meal._id,
-        //     ...mealData,
-        //     ingredients: data.ingredients,
-        // })
+        await convex.mutation(api.meals.update, {
+          id: meal._id,
+          ...mealData,
+          ingredients: data.ingredients.map((i) => ({
+            ingredientId: i.ingredientId as IngredientId,
+            quantity: i.quantity,
+            unit: i.unit,
+          })),
+          // Pass dirty fields information to optimize backend processing
+          dirtyFields: {
+            name: !!dirtyFields.name,
+            notes: !!dirtyFields.notes,
+            category: !!dirtyFields.category,
+            ingredients: !!dirtyFields.ingredients || unitsChanged,
+          },
+          // Pass pre-fetched data to avoid database calls
+          allIngredients,
+          existingMealIngredients,
+        });
+        Alert.alert("Success", "Meal updated successfully!");
+        setUnitsChanged(false); // Reset units changed flag after successful update
       } else {
-        await convex.mutation(api.meals.create, mealData);
+        await convex.mutation(api.meals.create, {
+          ...mealData,
+          // Pass pre-fetched data to avoid database calls
+          allIngredients,
+        });
         Alert.alert("Success", "Meal created successfully!");
+        setUnitsChanged(false); // Reset units changed flag after successful creation
       }
 
       reset({
@@ -203,7 +233,7 @@ export const useMealFormRHF = ({
           unit: ing?.nutritionUnit || undefined,
         },
       ];
-      setValue("ingredients", newIngredients);
+      setValue("ingredients", newIngredients, { shouldDirty: true });
     }
   };
 
@@ -212,7 +242,7 @@ export const useMealFormRHF = ({
     const newIngredients = currentIngredients.filter(
       (ing) => ing.ingredientId !== ingredientId
     );
-    setValue("ingredients", newIngredients);
+    setValue("ingredients", newIngredients, { shouldDirty: true });
   };
 
   const updateIngredientQuantity = (
@@ -233,7 +263,7 @@ export const useMealFormRHF = ({
         ? { ...ing, quantity: numQuantity }
         : ing
     );
-    setValue("ingredients", newIngredients);
+    setValue("ingredients", newIngredients, { shouldDirty: true });
   };
 
   const updateIngredientUnit = (ingredientId: string, unit: string) => {
@@ -241,7 +271,8 @@ export const useMealFormRHF = ({
     const newIngredients = currentIngredients.map((ing) =>
       ing.ingredientId === ingredientId ? { ...ing, unit } : ing
     );
-    setValue("ingredients", newIngredients);
+    setValue("ingredients", newIngredients, { shouldDirty: true });
+    setUnitsChanged(true); // Mark that units have changed
   };
 
   const toggleUnitDropdown = (ingredientId: string) => {
@@ -289,6 +320,12 @@ export const useMealFormRHF = ({
     return [{ value: nutritionUnit, label: nutritionUnit }];
   };
 
+  // Get default unit for an ingredient based on its nutrition unit type
+  const getDefaultUnit = (ingredientId: string) => {
+    const ingredient = allIngredients.find((i) => i._id === ingredientId);
+    return ingredient?.nutritionUnit || "g";
+  };
+
   return {
     control,
     handleFormSubmit,
@@ -307,6 +344,7 @@ export const useMealFormRHF = ({
     openUnitDropdowns,
     toggleUnitDropdown,
     getAvailableUnits,
+    getDefaultUnit,
     // Form data
     formData: {
       name: watch("name"),

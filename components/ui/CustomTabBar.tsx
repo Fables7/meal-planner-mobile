@@ -19,13 +19,13 @@ interface TabItem {
 
 interface CustomTabBarProps {
   state: any;
-
+  descriptors: any;
   navigation: any;
 }
 
 const CustomTabBar: React.FC<CustomTabBarProps> = ({
   state,
-
+  descriptors,
   navigation,
 }) => {
   const { theme } = useTheme();
@@ -39,6 +39,7 @@ const CustomTabBar: React.FC<CustomTabBarProps> = ({
     card: currentTheme.card,
     primary: currentTheme.primary,
     accentGray: currentTheme.mutedForeground,
+    border: currentTheme.foreground,
   };
 
   const tabs: TabItem[] = [
@@ -101,12 +102,18 @@ const CustomTabBar: React.FC<CustomTabBarProps> = ({
       <Svg
         width={screenWidth}
         height={100 + insets.bottom}
-        style={{ position: "absolute", top: -30 }}
+        style={{ position: "absolute", top: -40 }}
         className="shadow-md"
       >
         <Path
-          d={`M0,${100 + insets.bottom} L0,15 Q${screenWidth / 2},40 ${screenWidth},15 L${screenWidth},${100 + insets.bottom} Z`}
+          d={`M0,${100 + insets.bottom} L0,45 Q${screenWidth / 2},15 ${screenWidth},45 L${screenWidth},${100 + insets.bottom} Z`}
           fill={colors.card}
+        />
+        <Path
+          d={`M0,45 Q${screenWidth / 2},15 ${screenWidth},45`}
+          fill="none"
+          stroke={"#374151"}
+          strokeWidth={4}
         />
       </Svg>
 
@@ -116,7 +123,7 @@ const CustomTabBar: React.FC<CustomTabBarProps> = ({
           flexDirection: "row",
           height: 70 + insets.bottom,
           paddingBottom: 5 + insets.bottom,
-          // paddingTop: -100,
+          paddingTop: 0,
           paddingHorizontal: 16,
           position: "relative",
           zIndex: 1,

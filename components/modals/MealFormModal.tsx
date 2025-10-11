@@ -1,7 +1,8 @@
 import { useIngredients } from "@/hooks/useIngredients";
 import { useMealFormRHF } from "@/hooks/useMealFormRHF";
+import { useMeals } from "@/hooks/useMeals";
 import { MEAL_CATEGORIES, getCategoryBgColor } from "@/lib/constants";
-import { IngredientId, Meal } from "@/types/schema";
+import { Meal } from "@/types/schema";
 import React from "react";
 import { Controller } from "react-hook-form";
 import { Pressable, ScrollView, TouchableOpacity, View } from "react-native";
@@ -13,15 +14,23 @@ import { Text } from "../ui/text";
 interface AddMealModalProps {
   visible: boolean;
   onClose: () => void;
-  meal?:
-    | (Meal & {
-        ingredients: { ingredientId: IngredientId; quantity: number }[];
-      })
-    | null;
+  meal?: Meal | null;
 }
 
 const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
   const { allIngredients } = useIngredients();
+  const { mealIngredients } = useMeals(undefined, undefined, meal?._id);
+  const mealWithIngredients = meal
+    ? {
+        ...meal,
+        ingredients:
+          mealIngredients?.map((mi) => ({
+            ingredientId: mi.ingredientId,
+            quantity: mi.quantity,
+            unit: mi.unit || getDefaultUnit(mi.ingredientId),
+          })) || [],
+      }
+    : undefined;
   const isEditMode = !!meal;
 
   const {
@@ -38,11 +47,13 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
     openUnitDropdowns,
     toggleUnitDropdown,
     getAvailableUnits,
+    getDefaultUnit,
     errors,
   } = useMealFormRHF({
-    meal: meal || undefined,
+    meal: mealWithIngredients || undefined,
     onSuccess: onClose,
     allIngredients: allIngredients || [],
+    existingMealIngredients: mealIngredients || [],
   });
 
   const handleClose = () => {
@@ -50,6 +61,7 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
       onClose();
     }
   };
+  console.log("selected ingredients", mealIngredients);
   return (
     <BaseModal
       visible={visible}

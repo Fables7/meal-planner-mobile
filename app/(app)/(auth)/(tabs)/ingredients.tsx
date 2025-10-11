@@ -1,4 +1,5 @@
 import { FilterButton } from "@/components/FilterButton";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { Button, SearchInput } from "@/components/ui";
 import { Text } from "@/components/ui/text";
 import { FontAwesome } from "@expo/vector-icons";
@@ -16,7 +17,6 @@ import {
   Platform,
   ScrollView,
   TouchableOpacity,
-  useColorScheme,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -40,10 +40,12 @@ const IngredientsPage = () => {
   const [selectedIngredient, setSelectedIngredient] =
     useState<Ingredient | null>(null);
   const [viewMode, setViewMode] = useState<"detailed" | "simple">("detailed");
-  const colorScheme = useColorScheme();
+  const { theme } = useTheme();
 
-  const { allIngredients, deleteIngredient, addSampleIngredients } =
-    useIngredients(searchTerm, selectedFilter);
+  const { allIngredients, deleteIngredient } = useIngredients(
+    searchTerm,
+    selectedFilter
+  );
 
   const handleEditIngredient = (ingredient: Ingredient) => {
     setSelectedIngredient(ingredient);
@@ -107,7 +109,7 @@ const IngredientsPage = () => {
 
                   <LinearGradient
                     colors={
-                      colorScheme === "dark"
+                      theme === "dark"
                         ? ["hsl(211, 53%, 11%)", "hsla(211, 53%, 11%, 0)"]
                         : ["hsl(0, 0%, 98%)", "hsla(0, 0%, 98%, 0)"]
                     }
@@ -125,7 +127,7 @@ const IngredientsPage = () => {
 
                   <LinearGradient
                     colors={
-                      colorScheme === "dark"
+                      theme === "dark"
                         ? ["hsla(211, 53%, 11%, 0)", "hsl(211, 53%, 11%)"]
                         : ["hsla(0, 0%, 98%, 0)", "hsl(0, 0%, 98%)"]
                     }
@@ -283,7 +285,7 @@ const IngredientsPage = () => {
 
             <LinearGradient
               colors={
-                colorScheme === "dark"
+                theme === "dark"
                   ? ["hsl(211, 53%, 11%)", "hsla(211, 53%, 11%, 0)"]
                   : ["hsl(0, 0%, 98%)", "hsla(0, 0%, 98%, 0)"]
               }
@@ -299,7 +301,7 @@ const IngredientsPage = () => {
 
             <LinearGradient
               colors={
-                colorScheme === "dark"
+                theme === "dark"
                   ? ["hsla(211, 53%, 11%, 0)", "hsl(211, 53%, 11%)"]
                   : ["hsla(0, 0%, 98%, 0)", "hsl(0, 0%, 98%)"]
               }

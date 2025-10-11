@@ -74,7 +74,7 @@ export function convertUnits(
 
   // Cannot convert between different types of units (weight vs volume vs count)
   throw new Error(
-    `Cannot convert from ${fromUnit} to ${toUnit} - different unit types`
+    `Unit '${fromUnit}' is not compatible with '${toUnit}'. Please use compatible units (weight: g, kg, oz, lb | volume: ml, L, tbsp, tsp, pt | count: pcs).`
   );
 }
 

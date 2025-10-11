@@ -16,6 +16,7 @@ import type {
 import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as ingredients from "../ingredients.js";
+import type * as mealIngredients from "../mealIngredients.js";
 import type * as meals from "../meals.js";
 import type * as userSettings from "../userSettings.js";
 import type * as users from "../users.js";
@@ -32,6 +33,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   http: typeof http;
   ingredients: typeof ingredients;
+  mealIngredients: typeof mealIngredients;
   meals: typeof meals;
   userSettings: typeof userSettings;
   users: typeof users;

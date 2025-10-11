@@ -92,7 +92,8 @@ export const Meal = {
 export const MealIngredient = {
   mealId: v.id("meals"),
   ingredientId: v.id("ingredients"),
-  quantity: v.number(),
+  quantity: v.number(), // Always stored in base unit (e.g., 1000g)
+  unit: v.optional(v.string()), // User's preferred unit (e.g., "kg")
 };
 
 // MealPlan table

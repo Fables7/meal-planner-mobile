@@ -1,5 +1,6 @@
 import { FilterButton } from "@/components/FilterButton";
 import MealFormModal from "@/components/modals/MealFormModal";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { Button, SearchInput } from "@/components/ui";
 import { Text } from "@/components/ui/text";
 import { useMeals } from "@/hooks/useMeals";
@@ -20,7 +21,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  useColorScheme,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -30,15 +30,12 @@ const MealsPage = () => {
   const [showAddMealModal, setShowAddMealModal] = useState(false);
   const [selectedMeal, setSelectedMeal] = useState<Meal | null>(null);
   const [showEditMealModal, setShowEditMealModal] = useState(false);
-  const [viewMode, setViewMode] = useState<"detailed" | "simple">("detailed");
+  const [viewMode, setViewMode] = useState<"detailed" | "simple">("simple");
 
   const [selectedFilter, setSelectedFilter] = useState<MealFilterType>("ALL");
-  const colorScheme = useColorScheme();
+  const { theme } = useTheme();
 
-  const { allMeals, createMeal, deleteMeal } = useMeals(
-    searchTerm,
-    selectedFilter
-  );
+  const { allMeals, deleteMeal } = useMeals(searchTerm, selectedFilter);
 
   const handleEditMeal = (meal: Meal) => {
     setSelectedMeal(meal);
@@ -102,7 +99,7 @@ const MealsPage = () => {
 
                   <LinearGradient
                     colors={
-                      colorScheme === "dark"
+                      theme === "dark"
                         ? ["hsl(211, 53%, 11%)", "hsla(211, 53%, 11%, 0)"]
                         : ["hsl(0, 0%, 98%)", "hsla(0, 0%, 98%, 0)"]
                     }
@@ -120,7 +117,7 @@ const MealsPage = () => {
 
                   <LinearGradient
                     colors={
-                      colorScheme === "dark"
+                      theme === "dark"
                         ? ["hsla(211, 53%, 11%, 0)", "hsl(211, 53%, 11%)"]
                         : ["hsla(0, 0%, 98%, 0)", "hsl(0, 0%, 98%)"]
                     }
@@ -229,7 +226,7 @@ const MealsPage = () => {
                                   <Button
                                     variant="destructive"
                                     // className={viewMode === "detailed" ? "flex-1" : ""}
-                                    onPress={() => deleteMeal(meal)}
+                                    onPress={() => handleDeleteMeal(meal)}
                                   >
                                     <FontAwesome
                                       name="trash"
@@ -313,7 +310,7 @@ const MealsPage = () => {
 
             <LinearGradient
               colors={
-                colorScheme === "dark"
+                theme === "dark"
                   ? ["hsl(211, 53%, 11%)", "hsla(211, 53%, 11%, 0)"]
                   : ["hsl(0, 0%, 98%)", "hsla(0, 0%, 98%, 0)"]
               }
@@ -329,7 +326,7 @@ const MealsPage = () => {
 
             <LinearGradient
               colors={
-                colorScheme === "dark"
+                theme === "dark"
                   ? ["hsla(211, 53%, 11%, 0)", "hsl(211, 53%, 11%)"]
                   : ["hsla(0, 0%, 98%, 0)", "hsl(0, 0%, 98%)"]
               }
@@ -343,21 +340,6 @@ const MealsPage = () => {
               }}
             />
           </View>
-
-          {/* Empty State (hidden when there are meals) */}
-          {/* 
-            <View className="bg-white rounded-lg p-8 shadow-sm">
-              <View className="items-center">
-                <Ionicons name="restaurant-outline" size={64} color="#d1d5db" />
-                <Text className="text-gray-500 text-center mt-4 mb-2">
-                  No meals added yet
-                </Text>
-                <Text className="text-gray-400 text-center text-sm">
-                  Start by adding your first meal recipe
-                </Text>
-              </View>
-            </View>
-            */}
         </View>
 
         <MealFormModal
@@ -365,7 +347,14 @@ const MealsPage = () => {
           onClose={() => setShowAddMealModal(false)}
         />
 
-        {/* Floating Action Button - Duolingo Style */}
+        <MealFormModal
+          visible={showEditMealModal}
+          onClose={() => {
+            setShowEditMealModal(false);
+            setSelectedMeal(null);
+          }}
+          meal={selectedMeal}
+        />
 
         <Button
           variant="action"
