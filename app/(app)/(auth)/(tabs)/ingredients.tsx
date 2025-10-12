@@ -1,6 +1,6 @@
 import { FilterButton } from "@/components/FilterButton";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { Button, SearchInput } from "@/components/ui";
+import { Button, Card, SearchInput } from "@/components/ui";
 import { Text } from "@/components/ui/text";
 import { FontAwesome } from "@expo/vector-icons";
 
@@ -169,9 +169,10 @@ const IngredientsPage = () => {
                   {allIngredients &&
                     filteredIngredients.length > 0 &&
                     filteredIngredients.map((ingredient) => (
-                      <View
+                      <Card
                         key={ingredient._id}
-                        className="bg-card rounded-3xl p-5 mb-4 shadow-sm border-2 border-background "
+                        variant="bold"
+                        className="p-5 mb-4"
                       >
                         {viewMode === "detailed" ? (
                           <>
@@ -277,7 +278,7 @@ const IngredientsPage = () => {
                             </View>
                           </View>
                         )}
-                      </View>
+                      </Card>
                     ))}
                 </View>
               </View>
