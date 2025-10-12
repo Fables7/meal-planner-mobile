@@ -44,8 +44,6 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
     selectedIngredients,
     totalNutrition,
     isIngredientSelected,
-    openUnitDropdowns,
-    toggleUnitDropdown,
     getAvailableUnits,
     getDefaultUnit,
     errors,
@@ -224,53 +222,24 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
                         placeholder="0"
                       />
                       <View className="w-24">
-                        <TouchableOpacity
-                          onPress={() =>
-                            toggleUnitDropdown(ingredient.ingredientId)
+                        <FormField
+                          control={control}
+                          name=""
+                          label=""
+                          type="select"
+                          selectOptions={getAvailableUnits(
+                            ingredient.ingredientId
+                          )}
+                          placeholder="Select unit"
+                          value={ingredient.unit || ing.nutritionUnit}
+                          onChange={(unit) =>
+                            updateIngredientUnit(
+                              ingredient.ingredientId,
+                              unit as string
+                            )
                           }
-                          className="bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg px-2 py-2 flex-row justify-between items-center"
-                        >
-                          <Text className="text-sm text-gray-700 dark:text-gray-300">
-                            {ingredient.unit || ing.nutritionUnit}
-                          </Text>
-                          <Text className="text-xs text-gray-500">▼</Text>
-                        </TouchableOpacity>
-
-                        {openUnitDropdowns[ingredient.ingredientId] && (
-                          <View className="absolute top-full left-0 right-0 z-50 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg mt-1 max-h-32">
-                            {getAvailableUnits(ingredient.ingredientId).map(
-                              (unit) => (
-                                <TouchableOpacity
-                                  key={unit.value}
-                                  onPress={() => {
-                                    updateIngredientUnit(
-                                      ingredient.ingredientId,
-                                      unit.value
-                                    );
-                                    toggleUnitDropdown(ingredient.ingredientId);
-                                  }}
-                                  className={`px-3 py-2 ${
-                                    (ingredient.unit || ing.nutritionUnit) ===
-                                    unit.value
-                                      ? "bg-blue-100 dark:bg-blue-900/30"
-                                      : ""
-                                  }`}
-                                >
-                                  <Text
-                                    className={`text-sm ${
-                                      (ingredient.unit || ing.nutritionUnit) ===
-                                      unit.value
-                                        ? "text-blue-600 dark:text-blue-400 font-semibold"
-                                        : "text-gray-700 dark:text-gray-300"
-                                    }`}
-                                  >
-                                    {unit.label}
-                                  </Text>
-                                </TouchableOpacity>
-                              )
-                            )}
-                          </View>
-                        )}
+                          className="mb-0"
+                        />
                       </View>
                     </View>
                   </View>

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui";
+import { Text } from "@/components/ui/text";
 import React from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const PlannerPage = () => {
@@ -13,10 +14,8 @@ const PlannerPage = () => {
         <View className="p-4">
           {/* Header - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-3xl font-black text-text mb-2">
-              Meal Planner 📅
-            </Text>
-            <Text className="text-text-muted text-lg font-semibold">
+            <Text className="text-3xl font-black  mb-2">Meal Planner 📅</Text>
+            <Text className=" text-lg font-semibold">
               Plan your meals for the week
             </Text>
           </View>
@@ -64,7 +63,7 @@ const PlannerPage = () => {
 
           {/* Today's Plan - Duolingo Style */}
           <View className="mb-6">
-            <Text className="text-2xl font-black text-text mb-4">
+            <Text className="text-2xl font-black  mb-4">
               Today&apos;s Plan 🎯
             </Text>
             <View className="bg-white rounded-3xl p-5 shadow-sm border-2 border-accent-light">
@@ -107,9 +106,7 @@ const PlannerPage = () => {
 
           {/* Weekly Overview - Duolingo Style */}
           <View>
-            <Text className="text-2xl font-black text-text mb-4">
-              This Week 📊
-            </Text>
+            <Text className="text-2xl font-black  mb-4">This Week 📊</Text>
             <View className="bg-white rounded-3xl p-5 shadow-sm border-2 border-accent-light">
               <View className="flex-row justify-between items-center mb-4">
                 <Text className="text-gray-600 font-bold">Meals Planned</Text>

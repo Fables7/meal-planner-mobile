@@ -21,6 +21,7 @@ const macrosSchema = z
       .min(5, "Minimum 5% carbs")
       .max(70, "Maximum 70% carbs"),
     fatPercent: z.number().min(5, "Minimum 5% fat").max(50, "Maximum 50% fat"),
+    goalType: z.enum(["DEFICIT", "BALANCED", "SURPLUS"]),
   })
   .refine(
     (data) => {
@@ -54,6 +55,7 @@ export const useMacrosForm = (initialData?: Partial<MacrosFormData>) => {
       proteinPercent: initialData?.proteinPercent || 30,
       carbPercent: initialData?.carbPercent || 40,
       fatPercent: initialData?.fatPercent || 30,
+      goalType: initialData?.goalType || "BALANCED",
     },
     mode: "onChange", // Validate on change for real-time feedback
   });
@@ -70,6 +72,7 @@ export const useMacrosForm = (initialData?: Partial<MacrosFormData>) => {
         proteinPercent: data.proteinPercent,
         carbPercent: data.carbPercent,
         fatPercent: data.fatPercent,
+        goalType: data.goalType || "BALANCED",
       });
     } catch (error) {
       console.error("Error loading macros:", error);
@@ -79,6 +82,7 @@ export const useMacrosForm = (initialData?: Partial<MacrosFormData>) => {
         proteinPercent: 30,
         carbPercent: 40,
         fatPercent: 30,
+        goalType: "BALANCED" as const,
       };
       reset(defaultData);
     } finally {
@@ -115,6 +119,7 @@ export const useMacrosForm = (initialData?: Partial<MacrosFormData>) => {
         proteinPercent: data.proteinPercent,
         carbPercent: data.carbPercent,
         fatPercent: data.fatPercent,
+        goalType: data.goalType,
       };
       await convex.mutation(api.userSettings.saveMacros, macrosData);
       // Refresh the data after saving
@@ -137,6 +142,7 @@ export const useMacrosForm = (initialData?: Partial<MacrosFormData>) => {
       proteinPercent: 30,
       carbPercent: 40,
       fatPercent: 30,
+      goalType: "BALANCED",
     });
   };
 

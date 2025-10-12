@@ -30,6 +30,12 @@ export const MealCategory = v.union(
   v.literal("DINNER")
 );
 
+export const GoalType = v.union(
+  v.literal("DEFICIT"),
+  v.literal("BALANCED"),
+  v.literal("SURPLUS")
+);
+
 // User table (existing)
 export const User = {
   email: v.string(),
@@ -48,6 +54,7 @@ export const UserSettings = {
   preventDuplicateMeals: v.optional(v.boolean()), // defaults to true in application logic
   mealsPerDay: v.optional(v.number()),
   mealTypes: v.optional(v.array(MealCategory)),
+  goalType: v.optional(GoalType),
 
   createdAt: v.number(),
   updatedAt: v.number(),

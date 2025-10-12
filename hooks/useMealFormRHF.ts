@@ -51,9 +51,6 @@ export const useMealFormRHF = ({
 }: useMealFormRHFProps = {}) => {
   const convex = useConvex();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [openUnitDropdowns, setOpenUnitDropdowns] = useState<
-    Record<string, boolean>
-  >({});
   const [unitsChanged, setUnitsChanged] = useState(false);
 
   const {
@@ -275,13 +272,6 @@ export const useMealFormRHF = ({
     setUnitsChanged(true); // Mark that units have changed
   };
 
-  const toggleUnitDropdown = (ingredientId: string) => {
-    setOpenUnitDropdowns((prev) => ({
-      ...prev,
-      [ingredientId]: !prev[ingredientId],
-    }));
-  };
-
   const handleFormSubmit = () => {
     return handleSubmit((data) => onSubmit(data));
   };
@@ -341,8 +331,6 @@ export const useMealFormRHF = ({
     totalNutrition: roundedNutrition,
     isIngredientSelected,
     // Unit management
-    openUnitDropdowns,
-    toggleUnitDropdown,
     getAvailableUnits,
     getDefaultUnit,
     // Form data

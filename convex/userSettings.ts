@@ -20,6 +20,7 @@ export const getMacros = query({
         proteinPercent: 30,
         carbPercent: 40,
         fatPercent: 30,
+        goalType: "BALANCED" as const,
       };
     }
 
@@ -28,6 +29,7 @@ export const getMacros = query({
       proteinPercent: settings.proteinPercent,
       carbPercent: settings.carbPercent,
       fatPercent: settings.fatPercent,
+      goalType: settings.goalType || "BALANCED",
     };
   },
 });
@@ -39,6 +41,9 @@ export const saveMacros = mutation({
     proteinPercent: v.number(),
     carbPercent: v.number(),
     fatPercent: v.number(),
+    goalType: v.optional(
+      v.union(v.literal("DEFICIT"), v.literal("BALANCED"), v.literal("SURPLUS"))
+    ),
   },
   handler: async (ctx, args) => {
     const user = await getUser(ctx);
@@ -58,6 +63,7 @@ export const saveMacros = mutation({
         proteinPercent: args.proteinPercent,
         carbPercent: args.carbPercent,
         fatPercent: args.fatPercent,
+        goalType: args.goalType || "BALANCED",
         updatedAt: now,
       });
     } else {
@@ -68,6 +74,7 @@ export const saveMacros = mutation({
         proteinPercent: args.proteinPercent,
         carbPercent: args.carbPercent,
         fatPercent: args.fatPercent,
+        goalType: args.goalType || "BALANCED",
         preventDuplicateMeals: true,
         createdAt: now,
         updatedAt: now,

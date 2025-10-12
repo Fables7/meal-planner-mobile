@@ -1,6 +1,7 @@
 import React from "react";
 import { ActivityIndicator, View } from "react-native";
 import { useMacrosForm } from "../../hooks/useMacrosForm";
+import { GOAL_TYPE_OPTIONS } from "../../lib/formConstants";
 import { BaseModal } from "../forms/BaseModal";
 import { FormField } from "../forms/FormField";
 import { Button, Card } from "../ui";
@@ -71,6 +72,18 @@ const MacrosFormModal: React.FC<MacrosFormModalProps> = ({
             keyboardType="numeric"
             type="number"
             error={errors.calorieGoal}
+          />
+        </Card>
+        <Card variant="modal">
+          <Text className="text-xl font-black mb-6">Goal Type</Text>
+          <FormField
+            control={control}
+            name="goalType"
+            label=""
+            type="select"
+            selectOptions={GOAL_TYPE_OPTIONS}
+            placeholder="Select goal type"
+            error={errors.goalType}
           />
         </Card>
 

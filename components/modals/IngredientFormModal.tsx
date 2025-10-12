@@ -3,10 +3,10 @@ import { Controller } from "react-hook-form";
 import { TouchableOpacity, View } from "react-native";
 import { useIngredientFormRHF } from "../../hooks/useIngredientFormRHF";
 import { INGREDIENT_TYPE_CONFIG } from "../../lib/constants";
+import { NUTRITION_UNITS, PURCHASE_UNITS } from "../../lib/formConstants";
 import { Ingredient } from "../../types/schema";
 import { BaseModal } from "../forms/BaseModal";
 import { FormField } from "../forms/FormField";
-import { UnitDropdown } from "../forms/UnitDropdown";
 import { Button, Card } from "../ui";
 import { Text } from "../ui/text";
 
@@ -23,25 +23,14 @@ export const IngredientFormModal: React.FC<IngredientFormModalProps> = ({
 }) => {
   const isEditMode = !!ingredient;
 
-  const {
-    control,
-    handleFormSubmit,
-    errors,
-    isSubmitting,
-    isValid,
-    showPurchaseUnitDropdown,
-    setShowPurchaseUnitDropdown,
-    showNutritionUnitDropdown,
-    setShowNutritionUnitDropdown,
-  } = useIngredientFormRHF({
-    ingredient: ingredient || undefined,
-    onSuccess: onClose,
-  });
+  const { control, handleFormSubmit, errors, isSubmitting, isValid } =
+    useIngredientFormRHF({
+      ingredient: ingredient || undefined,
+      onSuccess: onClose,
+    });
 
   const handleClose = () => {
     if (!isSubmitting) {
-      setShowPurchaseUnitDropdown(false);
-      setShowNutritionUnitDropdown(false);
       onClose();
     }
   };
@@ -121,29 +110,15 @@ export const IngredientFormModal: React.FC<IngredientFormModalProps> = ({
               />
             </View>
             <View className="flex-1">
-              <Text className="text-lg font-semibold text-foreground mb-2">
-                Unit
-              </Text>
-              <Controller
+              <FormField
                 control={control}
                 name="purchaseUnit"
-                render={({ field: { onChange, value } }) => (
-                  <UnitDropdown
-                    value={value}
-                    onSelect={onChange}
-                    isOpen={showPurchaseUnitDropdown}
-                    onToggle={() =>
-                      setShowPurchaseUnitDropdown(!showPurchaseUnitDropdown)
-                    }
-                    type="purchase"
-                  />
-                )}
+                label="Unit"
+                type="select"
+                selectOptions={PURCHASE_UNITS}
+                placeholder="Select unit"
+                error={errors.purchaseUnit}
               />
-              {errors.purchaseUnit && (
-                <Text className="text-red-500 text-sm mt-1 font-semibold">
-                  {errors.purchaseUnit.message}
-                </Text>
-              )}
             </View>
           </View>
 
@@ -173,29 +148,15 @@ export const IngredientFormModal: React.FC<IngredientFormModalProps> = ({
               />
             </View>
             <View className="flex-1">
-              <Text className="text-lg font-semibold text-foreground mb-2">
-                Unit
-              </Text>
-              <Controller
+              <FormField
                 control={control}
                 name="nutritionUnit"
-                render={({ field: { onChange, value } }) => (
-                  <UnitDropdown
-                    value={value}
-                    onSelect={onChange}
-                    isOpen={showNutritionUnitDropdown}
-                    onToggle={() =>
-                      setShowNutritionUnitDropdown(!showNutritionUnitDropdown)
-                    }
-                    type="nutrition"
-                  />
-                )}
+                label="Unit"
+                type="select"
+                selectOptions={NUTRITION_UNITS}
+                placeholder="Select unit"
+                error={errors.nutritionUnit}
               />
-              {errors.nutritionUnit && (
-                <Text className="text-red-500 text-sm mt-1 font-semibold">
-                  {errors.nutritionUnit.message}
-                </Text>
-              )}
             </View>
           </View>
 

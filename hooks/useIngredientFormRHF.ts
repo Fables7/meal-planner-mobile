@@ -57,10 +57,6 @@ export const useIngredientFormRHF = ({
 }: UseIngredientFormRHFProps = {}) => {
   const convex = useConvex();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showPurchaseUnitDropdown, setShowPurchaseUnitDropdown] =
-    useState(false);
-  const [showNutritionUnitDropdown, setShowNutritionUnitDropdown] =
-    useState(false);
 
   const {
     control,
@@ -168,9 +164,5 @@ export const useIngredientFormRHF = ({
     errors,
     isSubmitting,
     isValid,
-    showPurchaseUnitDropdown,
-    setShowPurchaseUnitDropdown,
-    showNutritionUnitDropdown,
-    setShowNutritionUnitDropdown,
   };
 };

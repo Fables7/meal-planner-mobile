@@ -24,6 +24,12 @@ export const NUTRITION_UNITS = [
   { value: "pt", label: "pt (pints)" },
 ] as const;
 
+export const GOAL_TYPE_OPTIONS = [
+  { value: "DEFICIT", label: "Calorie Deficit" },
+  { value: "BALANCED", label: "Balanced" },
+  { value: "SURPLUS", label: "Calorie Surplus" },
+] as const;
+
 export const UNIT_OPTIONS = {
   purchase: PURCHASE_UNITS,
   nutrition: NUTRITION_UNITS,
