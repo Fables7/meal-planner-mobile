@@ -8,7 +8,7 @@ import { Controller } from "react-hook-form";
 import { Pressable, ScrollView, TouchableOpacity, View } from "react-native";
 import { BaseModal } from "../forms/BaseModal";
 import { FormField } from "../forms/FormField";
-import { Button, Input } from "../ui";
+import { Button, Card, Input } from "../ui";
 import { Text } from "../ui/text";
 
 interface AddMealModalProps {
@@ -112,7 +112,7 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
         )}
 
         {/* Meal Name */}
-        <View className="mb-6 bg-card rounded-xl p-4">
+        <Card variant="modal">
           <FormField
             control={control}
             name="name"
@@ -120,10 +120,10 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
             placeholder="Enter meal name..."
             error={errors.name}
           />
-        </View>
+        </Card>
 
         {/* Meal Notes */}
-        <View className="mb-6 bg-card rounded-xl p-4">
+        <Card variant="modal">
           <FormField
             control={control}
             name="notes"
@@ -131,7 +131,7 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
             placeholder="Add any notes about this meal..."
             error={errors.notes}
           />
-        </View>
+        </Card>
 
         {/* Category Selection */}
         <View className="mb-6">
@@ -299,7 +299,7 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
         )}
 
         {/* Available Ingredients */}
-        <View className="mb-6 bg-card rounded-xl p-4">
+        <Card variant="modal">
           <Text className="text-lg font-semibold mb-3">
             Available Ingredients
           </Text>
@@ -376,7 +376,7 @@ const MealFormModal = ({ visible, onClose, meal }: AddMealModalProps) => {
               </View>
             </View>
           )}
-        </View>
+        </Card>
         <View className="flex-row gap-4 mt-6">
           <Button
             className="flex-1"

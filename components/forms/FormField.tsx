@@ -14,6 +14,7 @@ interface FormFieldProps {
   className?: string;
   inputClassName?: string;
   error?: FieldError;
+  type?: "text" | "number";
 }
 
 export const FormField: React.FC<FormFieldProps> = ({
@@ -27,6 +28,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   className = "",
   inputClassName = "",
   error,
+  type = "text",
 }) => {
   return (
     <View className={`mb-4 ${className}`}>
@@ -42,8 +44,14 @@ export const FormField: React.FC<FormFieldProps> = ({
             <Input
               className={`text-lg ${inputClassName}`}
               placeholder={placeholder}
-              value={value}
-              onChangeText={onChange}
+              value={type === "number" ? value?.toString() || "" : value}
+              onChangeText={(text) => {
+                if (type === "number") {
+                  onChange(parseInt(text) || 0);
+                } else {
+                  onChange(text);
+                }
+              }}
               keyboardType={keyboardType}
               multiline={multiline}
               numberOfLines={numberOfLines}

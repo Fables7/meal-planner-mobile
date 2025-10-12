@@ -14,16 +14,13 @@ const macrosSchema = z
       .max(10000, "Maximum 10000 calories"),
     proteinPercent: z
       .number()
-      .min(10, "Minimum 10% protein")
+      .min(5, "Minimum 5% protein")
       .max(50, "Maximum 50% protein"),
     carbPercent: z
       .number()
-      .min(10, "Minimum 10% carbs")
+      .min(5, "Minimum 5% carbs")
       .max(70, "Maximum 70% carbs"),
-    fatPercent: z
-      .number()
-      .min(10, "Minimum 10% fat")
-      .max(50, "Maximum 50% fat"),
+    fatPercent: z.number().min(5, "Minimum 5% fat").max(50, "Maximum 50% fat"),
   })
   .refine(
     (data) => {

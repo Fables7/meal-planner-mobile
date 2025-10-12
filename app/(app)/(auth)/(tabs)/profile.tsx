@@ -6,15 +6,9 @@ import { useAuth } from "@clerk/clerk-expo";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
 import React, { useState } from "react";
-import {
-  Modal,
-  ScrollView,
-  Switch,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { ScrollView, Switch, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import MacrosForm from "../../../../components/MacrosForm";
+import MacrosFormModal from "../../../../components/modals/MacrosFormModal";
 import { api } from "../../../../convex/_generated/api";
 import { useMacrosForm } from "../../../../hooks/useMacrosForm";
 
@@ -237,42 +231,13 @@ const ProfilePage = () => {
       </ScrollView>
 
       {/* Macros Form Modal */}
-      <Modal
+      <MacrosFormModal
         visible={showMacrosForm}
-        animationType="slide"
-        presentationStyle="pageSheet"
-        onRequestClose={() => setShowMacrosForm(false)}
-      >
-        <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
-          <View className="flex-1">
-            {/* Modal Header */}
-            <View className="bg-card px-6 py-4 border-b border-gray-200">
-              <View className="flex-row justify-between items-center">
-                <TouchableOpacity onPress={() => setShowMacrosForm(false)}>
-                  <Text className="text-lg font-semibold text-gray-600">
-                    Cancel
-                  </Text>
-                </TouchableOpacity>
-                <Text className="text-xl font-black text-gray-800">
-                  Macro Settings
-                </Text>
-                <View style={{ width: 60 }} />
-              </View>
-            </View>
-
-            {/* Macros Form */}
-            <View className="flex-1 p-4">
-              <MacrosForm
-                onSave={() => setShowMacrosForm(false)}
-                onCancel={() => {
-                  resetForm();
-                  setShowMacrosForm(false);
-                }}
-              />
-            </View>
-          </View>
-        </SafeAreaView>
-      </Modal>
+        onClose={() => {
+          resetForm();
+          setShowMacrosForm(false);
+        }}
+      />
     </SafeAreaView>
   );
 };

@@ -7,7 +7,7 @@ import { Ingredient } from "../../types/schema";
 import { BaseModal } from "../forms/BaseModal";
 import { FormField } from "../forms/FormField";
 import { UnitDropdown } from "../forms/UnitDropdown";
-import { Button } from "../ui";
+import { Button, Card } from "../ui";
 import { Text } from "../ui/text";
 
 interface IngredientFormModalProps {
@@ -55,7 +55,7 @@ export const IngredientFormModal: React.FC<IngredientFormModalProps> = ({
     >
       <View className="gap-6">
         {/* Basic Information */}
-        <View className="bg-card rounded-3xl p-6 shadow-sm border-2 border-background">
+        <Card variant="modal">
           <Text className="text-xl font-black mb-6">Basic Information</Text>
 
           <FormField
@@ -103,10 +103,10 @@ export const IngredientFormModal: React.FC<IngredientFormModalProps> = ({
               </Text>
             )}
           </View>
-        </View>
+        </Card>
 
         {/* Purchase Information */}
-        <View className="bg-card rounded-3xl p-6 shadow-sm border-2 border-background">
+        <Card variant="modal">
           <Text className="text-xl font-black mb-6">Purchase Information</Text>
 
           <View className="flex-row gap-4">
@@ -155,10 +155,10 @@ export const IngredientFormModal: React.FC<IngredientFormModalProps> = ({
             keyboardType="numeric"
             error={errors.costPerPurchase}
           />
-        </View>
+        </Card>
 
         {/* Nutrition Information */}
-        <View className="bg-card rounded-3xl p-6 shadow-sm border-2 border-background">
+        <Card variant="modal">
           <Text className="text-xl font-black mb-6">Nutrition Information</Text>
 
           <View className="flex-row gap-4 mb-4">
@@ -233,7 +233,7 @@ export const IngredientFormModal: React.FC<IngredientFormModalProps> = ({
               error={errors.fat}
             />
           </View>
-        </View>
+        </Card>
 
         {/* Action Buttons */}
         <View className="flex-row gap-4 mt-6">

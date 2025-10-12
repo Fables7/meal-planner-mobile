@@ -2,12 +2,29 @@ import { Text, TextClassContext } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import { View, type ViewProps } from "react-native";
 
-function Card({ className, ...props }: ViewProps & React.RefAttributes<View>) {
+function Card({
+  className,
+  variant = "default",
+  ...props
+}: ViewProps &
+  React.RefAttributes<View> & {
+    variant?: "default" | "elevated" | "outlined" | "modal";
+  }) {
+  const variantStyles = {
+    default: "bg-card border-border shadow-sm shadow-black/5",
+    elevated: "bg-card border-border shadow-lg shadow-black/10",
+    outlined: "bg-card border-2 border-border shadow-none",
+    modal: "bg-card rounded-3xl p-6 shadow-sm border-2 border-background",
+  };
+
   return (
     <TextClassContext.Provider value="text-card-foreground">
       <View
         className={cn(
-          "bg-card border-border flex flex-col gap-6 rounded-xl border py-6 shadow-sm shadow-black/5",
+          variant === "modal"
+            ? variantStyles[variant]
+            : "flex flex-col gap-6 rounded-xl border py-6",
+          variant !== "modal" && variantStyles[variant],
           className
         )}
         {...props}
